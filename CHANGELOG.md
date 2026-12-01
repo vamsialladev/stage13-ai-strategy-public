@@ -2,6 +2,16 @@
 
 Simulated engagement for a fictional hotel group; synthetic data. Format: Keep a Changelog; versions follow semantic versioning.
 
+## [1.3.0] - 2026-12-01
+
+### Added
+
+- A refresh script for the public snapshot, kept in the private repository: it exports `main`, mirrors the export over a fresh clone of the public repository, runs the public CI's checks plus the export scan inside the clone, and commits only when every guard passes. It pushes only with `--push`, as a plain push that can only fast-forward; there is no force option.
+
+### Fixed
+
+- CI's first run on the private repository (billing restored) failed two jobs: the export test expected the laptop's folder in saved outputs, and gitleaks read a made-up AWS-shaped test value as a key. The rewrite now replaces pytest's folder line on any machine; the test builds the value from two pieces, and the one historical commit is listed in `.gitleaksignore`.
+
 ## [1.2.0] - 2026-12-01
 
 ### Added

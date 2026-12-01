@@ -65,7 +65,18 @@ A throwaway build in the session scratchpad with `python scripts/export_public.p
 |---|---|---|
 | 28 | Publishing condition (`check_publishable`) on the 57 citations | Failed on all 17 Stage 11 citations while they pointed at the private repository; passed once they pointed at the public snapshot, where every quote was found. No citation comes from a sealed or held-out path |
 | 29 | Release build, searched for local paths, the private email, secret shapes, sealed case IDs and Stage 11's seed | **Caught a leak before anything was pushed:** the first version of the publishing check carried Stage 11's private sealed-split seed as a literal pattern, and its test used a real sealed case ID. Both would have gone public. The check now looks for any seed literal, the test uses a made-up ID, and the export's own scan (which never goes public) refuses the real seed and real sealed IDs. The release was rebuilt |
-| 30 | Release build checks after the fix | See the public repository's first CI run |
+| 30 | Release build checks after the fix | Local: 88 tests passed; lint, format, links, markdown lint and the number check (`--registry-only`) passed; 0 hits for local paths, the private email, the seed or real sealed IDs |
+| 31 | Public repository created empty, then protections | `vamsialladev/stage13-ai-strategy-public`: secret scanning and push protection on before the first push (read back from the API: both enabled); Dependabot alerts on (API answered 204) |
+| 32 | First push | One commit, `bcfa706`, author the noreply address |
+| 33 | Public CI, run 46656999377 | **Green, all four jobs:** lint, tests, numbers and links; markdown lint; lychee (local links 0 errors, external links 0 errors); gitleaks over the whole history: 1 commit scanned, no leaks found. The number check printed that the sources were NOT RUN, as designed |
+
+## Private CI restored, 2026-12-01
+
+| # | Check | Result |
+|---|---|---|
+| 34 | First CI runs on the private repository | **Two jobs failed.** Tests: the export test expected the laptop's folder in saved outputs, and the CI runner's folder differs. Secret scan: gitleaks read a made-up AWS-shaped value in the export test as a key (commit `4d06203`; not a real key). Both fixed in `d3cc816`; `.gitleaksignore` names the one historical commit |
+| 35 | CI on pull request 1 after the fix, run 46736450479 | Green, all four jobs, gitleaks included. Pull request 1 merged (`dcebd57`) |
+| 36 | Refresh script tests (`tests/test_refresh_public.py`) | 9 passed, against local git repositories standing in for GitHub: mirror and removal, one commit on top with history kept, no commit when nothing changed, a failed guard or forbidden content stops before any commit, only `main` is published, no force option in the script |
 
 ### EU AI Act: what was read (2026-11-30)
 
@@ -96,9 +107,8 @@ The pages were read by a fetch agent that returned short quotes and summaries, s
 
 | Check | Why | What stands in for it |
 |---|---|---|
-| GitHub Actions CI | Blocked by billing on private repositories | Rows 1 to 9, locally. The workflow file has never executed |
-| lychee | Not installed; Docker avoided while another stage used the laptop | Row 6. lychee is configured for CI |
-| gitleaks | Not installed; same reason | No secret is used by this repository; `.gitignore` excludes `.env` files. The CI job has never run |
+| GitHub Actions CI | Blocked by billing on private repositories until 2026-12-01 | Rows 1 to 9, locally. CI has run since: rows 34 and 35 |
+| lychee, gitleaks locally | Not installed; Docker avoided while another stage used the laptop | Both run in CI (rows 33 to 35) |
 | Source check in CI | The earlier stages are not in this repository | CI will run `--registry-only`, which prints that sources were NOT RUN. Row 7 is the only source check |
 
 ## Source files as pinned
