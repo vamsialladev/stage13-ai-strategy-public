@@ -20,7 +20,7 @@
 - a quote holds a sealed held-out or stress case ID (`HO-…`, `ST-…`), a label field (`expected_outcome` and the like), a sealed path, the private seed, or a secret shape;
 - a citation points at a private repository that has a public snapshot (today: Stage 11). The registry cites `stage11-public-release/`, a clone of `vamsialladev/stage11-draft-serving-public`, and every Stage 11 quote was confirmed in that public copy.
 
-The evidence register says, for each entry, which public repository it comes from or that the repository is private. On 2026-12-01 that left only Stage 12 private, with 14 entries, all from its README, handoff, run notes and ADRs: aggregate results, decisions and documented findings.
+The evidence register says, for each entry, which public repository it comes from or that the repository is private. On 2026-12-01 that first left only Stage 12 private, with 17 entries (an earlier count of 14 was stale). Later that day Stage 12's public repository, `vamsialladev/stage12-ai-platform-public`, was published; all 17 now cite it, every quote was found in the public copy, and none comes from a sealed path or names a case. Ten had cited Stage 12's working notes, which its public copy leaves out; they now cite the public run notes, ADR 0013 and the stored gate report, which hold the same results. Every source is now public.
 
 Tests plant each kind of forbidden source and quote and require the check to fail.
 
@@ -54,7 +54,7 @@ A throwaway build in the session scratchpad, results in the [verification log](v
 ## Not covered by this plan
 
 - **gitleaks did not run locally** (not installed; Docker avoided on a shared laptop). It runs in CI over the whole history, as in Stage 11's public repository, together with GitHub's push protection, which is turned on before the first push. The export's own scan is the local stand-in.
-- **The source check cannot run in public.** The pins say which file and commit each quote came from. For Stages 9, 10 and 11 a reader can open the public file; for Stage 12 they have to trust the pin until its public repository exists.
+- **The source check cannot run in public.** The pins say which file and commit each quote came from. For Stages 9, 10 and 11 a reader can open the public file; since 2026-12-01 the same holds for Stage 12.
 - **Links to private repositories.** The documents name repositories by path, not by link, so no public link points at a 404.
 
 ## Steps to publish (approved 2026-12-01)

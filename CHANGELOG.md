@@ -2,6 +2,14 @@
 
 Simulated engagement for a fictional hotel group; synthetic data. Format: Keep a Changelog; versions follow semantic versioning.
 
+## [1.4.0] - 2026-12-01
+
+### Changed
+
+- Every Stage 12 citation (17 entries; earlier reports said 14, a stale count) now cites Stage 12's public repository, `vamsialladev/stage12-ai-platform-public`; every quote was found in the public copy. Every source of this stage is now public.
+- Ten entries had cited Stage 12's working notes, which its public copy leaves out. They now cite the public run notes, ADR 0013 and the stored gate report, which hold the same results, in their wording: accuracy as 957 of 990 against 959 of 990; injection and safety as "87 of 90" and "83 of 84"; cost as the measured spend for the same gate requests, $0.0209 against $0.1694 (the per-1,000 figures are not in the public copy); planted-bug proofs at Stage 12's latest, 90 of 90 across 17 guards.
+- The publishing check refuses the private Stage 12 name, as it does Stage 11's.
+
 ## [1.3.0] - 2026-12-01
 
 ### Added

@@ -110,7 +110,7 @@ Ten decisions shape the strategy. Each record gives the context, the decision, t
 
 **Decision.** Every model change follows the path in [04](04-operating-model.md). A pass mark changes only in a new registration before a new run.
 
-**Evidence.** Accuracy 96.7% against 96.9% {C50}; cost $0.019 against $0.151 per 1,000 requests {C53}; rejected at 87/90 on injection and 83/84 on safety {C51} {C54}.
+**Evidence.** Accuracy 957 of 990 against 959 of 990 {C50}; cost $0.0209 against $0.1694 for the same gate requests {C53}; rejected at 87 of 90 on injection and 83 of 84 on safety {C51} {C54}.
 
 | Alternative | For | Against |
 |---|---|---|
@@ -118,7 +118,7 @@ Ten decisions shape the strategy. Each record gives the context, the decision, t
 | Let the business owner overrule the gate | Flexibility | The gate then measures who argues best |
 | Lower the marks to what models achieve | Something passes | The marks stop meaning anything |
 
-**Trade-off accepted.** Slower model changes, and the uncomfortable fact that the incumbent misses the same marks (85/90 and 81/84) {C51} {C54}. Stage 12's follow-up read the stored answers and concluded that neither model meets the marks alone, so the platform needs guardrails around any model {C65}.
+**Trade-off accepted.** Slower model changes, and the uncomfortable fact that the incumbent misses the same marks (85 of 90 and 81 of 84) {C51} {C54}. Stage 12's follow-up read the stored answers and concluded that neither model meets the marks alone, so the platform needs guardrails around any model {C65}.
 
 **What would change it.** Evidence that a mark is badly specified. Then it is re-registered in the open, as Stage 12 did with its exposure bound, and the old result stays recorded.
 

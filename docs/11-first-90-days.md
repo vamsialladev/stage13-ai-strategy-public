@@ -42,7 +42,7 @@
 | Switch prompt caching on for loyalty support, under Stage 9's four conditions | Security, loyalty operations | First-week watch complete; cost per case at or below $0.001723 {C03} |
 | Hold the first governance board and the first portfolio review | Business owners, security, legal, finance | Risk register v1 with owners; intake open |
 | Fix what the first gate run exposed: measure latency one call at a time; keep answer text for the synthetic safety set | Platform engineer | A new registration, committed before any new run |
-| Decide what to do about the incumbent model missing the safety and injection marks (81/84 and 85/90) {C54} {C51} | Platform engineer, security | A plan: guardrails around the model, or a candidate that passes. Not a lower mark |
+| Decide what to do about the incumbent model missing the safety and injection marks (81 of 84 and 85 of 90) {C54} {C51} | Platform engineer, security | A plan: guardrails around the model, or a candidate that passes. Not a lower mark |
 | Measure the pilot baseline: handoff cost and handling time on real loyalty cases | Loyalty supervisors | Four weeks of baseline data {T} |
 | Build a sealed set of real cases with independent labels | Loyalty operations, evaluation engineer | A set nobody on the build team has seen |
 | Start AI literacy sessions for pilot users and approvers | Supervisors | Every pilot user trained before first use {T} |

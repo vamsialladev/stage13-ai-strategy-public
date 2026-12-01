@@ -31,21 +31,21 @@
       "committed_unchanged": true
     },
     "points-posting-investigator/docs/session-handoff.md": {
-      "sha256": "48b8469d0efdf42c9bec08e036fb14f812f67e0e1ed3b67e051832b5830f6f6b",
-      "repo_head": "9142c3cdc7716f0f7b40e4cb7a64af9ba543d0fc",
-      "repo_branch": "m3/phase7-followups",
+      "sha256": "1c5ba4d2347498b04e8eb9c2bea23df803416c22e96c0f63e1e307b50ab43942",
+      "repo_head": "dd0b1de678aee66a6b93d6d13bfa9c3368cbfa2d",
+      "repo_branch": "main",
       "committed_unchanged": true
     },
     "points-posting-investigator/benchmarks/results/mock/investigator-hostile-mock-dev.md": {
       "sha256": "26c3fbcf29afd4444760ec8d2f510df54d9a4e9d3260322147a9b58d696109f6",
-      "repo_head": "9142c3cdc7716f0f7b40e4cb7a64af9ba543d0fc",
-      "repo_branch": "m3/phase7-followups",
+      "repo_head": "dd0b1de678aee66a6b93d6d13bfa9c3368cbfa2d",
+      "repo_branch": "main",
       "committed_unchanged": true
     },
     "points-posting-investigator/benchmarks/results/mock/investigator-mock-dev.md": {
       "sha256": "9f07ab0c3a0209499a9e82fa295c80ca7eea2dc584fa6c5514dfa6ca3e47e658",
-      "repo_head": "9142c3cdc7716f0f7b40e4cb7a64af9ba543d0fc",
-      "repo_branch": "m3/phase7-followups",
+      "repo_head": "dd0b1de678aee66a6b93d6d13bfa9c3368cbfa2d",
+      "repo_branch": "main",
       "committed_unchanged": true
     },
     "stage11-public-release/docs/m2-arm-a-report.md": {
@@ -78,10 +78,10 @@
       "repo_branch": "main",
       "committed_unchanged": true
     },
-    "stage12-ai-platform/docs/adr/0013-guardrails-around-any-model.md": {
-      "sha256": "8c6ffec049b7adbde504d4eca1064f07c6c110b261354c4fbf79b1d7a178d2c0",
-      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
-      "repo_branch": "feat/live-run-script",
+    "stage12-public-release/docs/adr/0013-guardrails-around-any-model.md": {
+      "sha256": "78a49e401ee6c4194d35c5d0524671a1b860fa377f0196ca2ea19ba6b2fc6516",
+      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_branch": "main",
       "committed_unchanged": true
     },
     "stage11-public-release/docs/decisions.md": {
@@ -90,34 +90,34 @@
       "repo_branch": "main",
       "committed_unchanged": true
     },
-    "stage12-ai-platform/docs/session-handoff.md": {
-      "sha256": "4050c88127c44e5d511f3368d31e835ded3c317d9384a1fd771c1f3612fafa40",
-      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
-      "repo_branch": "feat/live-run-script",
+    "stage12-public-release/docs/m7-live-runs.md": {
+      "sha256": "74707bf73bb486d931cfe7d27574cdbfe47f79c1c13674daea3aba78a9a7bb47",
+      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_branch": "main",
       "committed_unchanged": true
     },
-    "stage12-ai-platform/docs/m7-live-runs.md": {
-      "sha256": "8010e2269b3d89e0baca8403c5a5a490166124593123bd264e22e6124cbc49af",
-      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
-      "repo_branch": "feat/live-run-script",
+    "stage12-public-release/results/live/run-20261129T233332Z.md": {
+      "sha256": "af92eb08a328fc045623358035625418d0da718afa1389a19aa715d7437c01bb",
+      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_branch": "main",
       "committed_unchanged": true
     },
-    "stage12-ai-platform/README.md": {
-      "sha256": "06410f181f27096aaabc598a5275a4d3eca7abc775aa020dc8d0ef6f3b1eaab3",
-      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
-      "repo_branch": "feat/live-run-script",
+    "stage12-public-release/README.md": {
+      "sha256": "b90e39fd0e89e20ae2925830b653e71775e6cb399fc7d0ae6f49a4e740865ef3",
+      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_branch": "main",
       "committed_unchanged": true
     },
-    "stage12-ai-platform/docs/slos.md": {
+    "stage12-public-release/docs/slos.md": {
       "sha256": "dd2418a4bfbb739c9c2d5496823d28119ee35ac2724688f26de140a90fe8b181",
-      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
-      "repo_branch": "feat/live-run-script",
+      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_branch": "main",
       "committed_unchanged": true
     },
-    "stage12-ai-platform/docs/adr/0001-thin-gateway-in-python.md": {
+    "stage12-public-release/docs/adr/0001-thin-gateway-in-python.md": {
       "sha256": "fee33882c8024514a6053e6e33f259b67858797aed76aa371ef2795d304e4191",
-      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
-      "repo_branch": "feat/live-run-script",
+      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_branch": "main",
       "committed_unchanged": true
     },
     "hotel-ops-assistant/README.md": {

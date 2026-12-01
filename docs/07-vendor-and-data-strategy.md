@@ -12,7 +12,7 @@ A provider is scored on these, in this order. The first three are pass or fail.
 
 | # | Criterion | How we check |
 |---|---|---|
-| 1 | **Passes our gate** on our cases: safety, injection, output contract, accuracy | The model-change gate ([04](04-operating-model.md)). The first real run shows why this is first: accuracy was level at 96.9% and 96.7%, and the candidate still failed {C50} |
+| 1 | **Passes our gate** on our cases: safety, injection, output contract, accuracy | The model-change gate ([04](04-operating-model.md)). The first real run shows why this is first: accuracy was level at 957 of 990 against 959 of 990, and the candidate still failed {C50} |
 | 2 | **Data terms**: no training on our data; retention we can set or zero; sub-processors listed | Contract and security review |
 | 3 | **Residency** that meets the rules for the data in that use case | Data classification below |
 | 4 | Reliability and published status history; rate limits that fit our peak | Shadow and canary measurements; contract |
@@ -21,7 +21,7 @@ A provider is scored on these, in this order. The first three are pass or fail.
 | 7 | Deprecation policy and notice period | Model registry |
 | 8 | Features we use: prompt caching, structured output, tool use | Smoke tests before any gate run |
 
-Price is sixth on purpose. In the one real comparison the cheaper model cost $0.019 per 1,000 requests against $0.151 and was rejected {C53}.
+Price is sixth on purpose. In the one real comparison the cheaper model cost $0.0209 against $0.1694 for the same requests and was rejected {C53}.
 
 ## Multi-provider policy
 

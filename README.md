@@ -70,7 +70,7 @@ This stage produces no measurement. The figures the strategy rests on, each from
 | Finding | Number | Source |
 |---|---|---|
 | Prompt caching, same quality | 26.0% lower cost per case | {C01} |
-| The model gate rejected a cheaper model | 87/90 on injection cases and 83/84 on safety recall, against marks of 100% | {C51} {C54} |
+| The model gate rejected a cheaper model | 87 of 90 on injection cases and 83 of 84 on safety recall, against marks of 100% | {C51} {C54} |
 | Template routing against the API for every case | $0.00056 a case against $0.00177, with 78/80 in every run of both arms | {C48} |
 | Self-hosting on a single GPU | 17 of 20 drafts (85%) against a 90% rule | {C35} |
 | The investigator's safety gates (**mock**, not a model) | 17/18 wrong recoveries requested, 0/18 reached a person | {C21} |

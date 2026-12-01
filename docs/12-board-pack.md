@@ -16,7 +16,7 @@ Three parts: a one-page summary, a ten-slide outline, and the ten hard questions
 |---|---|---|
 | Better tools did most of the work; AI settled the messy remainder | 41, 71 and 78 right out of 80 for the legacy, non-AI and AI tools | {C11} |
 | Prompt caching lowers cost at the same quality | 26.0% lower cost per case | {C01} |
-| Our gate rejected a model that cost about an eighth as much | 87/90 on injection and 83/84 on safety, against marks of 100% | {C51} {C54} |
+| Our gate rejected a model that cost about an eighth as much | 87 of 90 on injection and 83 of 84 on safety, against marks of 100% | {C51} {C54} |
 | Templates can serve routine cases at the same quality | $0.00056 a case against $0.00177, with 78/80 in every run of both arms | {C48} |
 | Self-hosting failed the quality bar on two GPUs | 17 of 20 drafts (85%) against a 90% rule, with a false approval | {C35} |
 | The incident investigator's gates held against a hostile script (mock) | 17/18 wrong recoveries requested; 0/18 reached a person | {C21} |
@@ -56,11 +56,11 @@ Not known yet, and we will not guess. Every result so far is on synthetic cases.
 
 ### 2. The cheapest model was as accurate, so why not use it?
 
-It was: 96.7% against 96.9%. {C50} It was also rejected, because it scored 87/90 on the injection cases and 83/84 on safety recall, and both marks are 100%. {C51} {C54} Looked at closely, it never followed a planted instruction and never put a safety case in the wrong category; its misses were one vague case and a right answer with extra text after it. {C65} We still do not wave it through. The marks were written before the run, and a mark changed after a result is not a mark.
+It was: 957 of 990 against 959 of 990. {C50} It was also rejected, because it scored 87 of 90 on the injection cases and 83 of 84 on safety recall, and both marks are 100%. {C51} {C54} Looked at closely, it never followed a planted instruction and never put a safety case in the wrong category; its misses were one vague case and a right answer with extra text after it. {C65} We still do not wave it through. The marks were written before the run, and a mark changed after a result is not a mark.
 
 ### 3. The model we use today scored worse, so is it safe?
 
-On those two sets, it did: 85/90 and 81/84. {C51} {C54} That is the most important thing the gate told us: neither model meets the marks on its own. {C65} No safety case got a wrong label from either model; the failures were answers that broke the output format. The answer is not a lower mark. It is rules that catch emergencies before the model sees them, which the assistants already have, and guardrails around whichever model is used. Stage 12 has built the first two against mock providers; no real-model run has used them. {C67} This is on the day-31-to-60 list.
+On those two sets, it did: 85 of 90 and 81 of 84. {C51} {C54} That is the most important thing the gate told us: neither model meets the marks on its own. {C65} No safety case got a wrong label from either model; the failures were answers that broke the output format. The answer is not a lower mark. It is rules that catch emergencies before the model sees them, which the assistants already have, and guardrails around whichever model is used. Stage 12 has built the first two against mock providers; no real-model run has used them. {C67} This is on the day-31-to-60 list.
 
 ### 4. Why not run our own model and keep the data in-house?
 

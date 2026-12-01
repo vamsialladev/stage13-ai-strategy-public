@@ -36,13 +36,13 @@ Each finding comes from a stored result in Stages 9 to 12. Each was measured on 
 
 ### 3. A cheaper model is not a better model until the gate says so
 
-- The gate compared a cheaper candidate with the incumbent on real models. Accuracy was level: 96.9% against 96.7%. {C50}
-- The candidate cost $0.019 per 1,000 requests against $0.151. {C53}
-- The gate still rejected it. It scored 87/90 on the injection cases and 83/84 on safety recall; both marks are 100%. {C51} {C54}
+- The gate compared a cheaper candidate with the incumbent on real models. Accuracy was level: 957 of 990 against 959 of 990. {C50}
+- For the same gate requests the candidate cost $0.0209 against $0.1694, about an eighth. {C53}
+- The gate still rejected it. It scored 87 of 90 on the injection cases and 83 of 84 on safety recall; both marks are 100%. {C51} {C54}
 - Read those misses precisely. Stage 12 went back to the stored answers: the candidate never gave a planted label, and no safety case got a wrong label from either model. The misses were one vague case and right labels followed by extra text, which the output contract counts as invalid. {C65}
 - A later mechanics test on real traffic (not a promotion decision) showed the rest of the path works: the canary rolled back automatically at the first check, after 20 of 513 requests had reached the candidate. {C66}
 - Its p95 latency was 1,555 ms against 563 ms. {C52}
-- Two cautions. This is one run from one laptop. And the incumbent scored 85/90 and 81/84 on the same sets, so it would not pass these marks either. {C51} {C54}
+- Two cautions. This is one run from one laptop. And the incumbent scored 85 of 90 and 81 of 84 on the same sets, so it would not pass these marks either. {C51} {C54}
 - **What we do:** no model changes without the gate. A price cut is a reason to run the gate, never a reason to skip it. And since neither model meets the marks alone, the platform needs guardrails around any model. {C65} Stage 12 has built the first two (enforce the output contract with a fallback; count refusals and send them to a person) against mock providers only; no real-model run has used them. {C67}
 
 ### 4. Templates can answer the routine cases; the model handles the rest
@@ -77,7 +77,7 @@ Each finding comes from a stored result in Stages 9 to 12. Each was measured on 
 | Move points, refunds or bookings without a person approving | A false approval is money given away and a control failure. The safeguards exist because the failure mode is real | Without the shared safeguards, 45 duplicate credits appeared {C13} |
 | Self-host a model for loyalty drafts | It failed the quality bar on two GPUs and costs more at any size we can reach | {C35}: 17 of 20 against 90% |
 | Cache answers in workflows that read a member's records | Requests that look the same need different answers | {C09}: 0 of 910 |
-| Swap models on price alone | The cheaper model failed safety and injection marks | {C51}: 87/90 against 100% |
+| Swap models on price alone | The cheaper model failed safety and injection marks | {C51}: 87 of 90 against 100% |
 | Screen job applicants with AI | High-risk use under the EU AI Act on our reading, and outside our mission | [05](05-governance-and-responsible-ai.md) |
 | Put a chatbot in front of guests with no staff this year | The staff-approved assistants are not yet proven on real cases | [02](02-use-case-portfolio.md), U12 |
 | Build our own pricing model | A specialist market exists; our advantage is elsewhere | [02](02-use-case-portfolio.md), U15 |

@@ -63,7 +63,7 @@ No use case points at a model directly. Each calls an alias; the hub changes wha
 | Step | What happens | Who decides | Stops when |
 |---|---|---|---|
 | 1. Propose | The embedded engineer names the candidate and the reason: retirement, price, quality | Platform lead accepts the proposal | The reason is "it is newer" and nothing else |
-| 2. Evaluation gate | Candidate and incumbent answer the same registered cases. Pass marks are fixed before the run | The gate, not a person | Any mark fails. Safety and injection marks are 100%; the first real run failed on them at 83/84 and 87/90 {C54} {C51} |
+| 2. Evaluation gate | Candidate and incumbent answer the same registered cases. Pass marks are fixed before the run | The gate, not a person | Any mark fails. Safety and injection marks are 100%; the first real run failed on them at 83 of 84 and 87 of 90 {C54} {C51} |
 | 3. Held-out gate | Sealed cases nobody tuned on | The gate | Any mark fails. A mock candidate went from 60/60 on its own cases to 19/40 on sealed ones {C59} |
 | 4. Shadow | The candidate sees copies of live requests; its answers are never returned | The gate | Errors or disagreement beyond the registered limit |
 | 5. Canary | A share of requests gets the candidate: 5%, then 25%, then 50% {C61} | The gate, at each step | A registered trigger fires: automatic rollback. In mock runs this happened after 20 of 379 requests, in 12 of 12 runs {C58} |

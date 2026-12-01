@@ -58,8 +58,9 @@ PUBLIC_REPOS = {
     "loyalty-support-modernization": "vamsialladev/loyalty-support-modernization",
     "points-posting-investigator": "vamsialladev/points-posting-investigator",
     "stage11-public-release": "vamsialladev/stage11-draft-serving-public",
+    "stage12-public-release": "vamsialladev/stage12-ai-platform-public",
 }
-SNAPSHOT_OF = {"stage11-draft-serving": "stage11-public-release"}
+SNAPSHOT_OF = {"stage11-draft-serving": "stage11-public-release", "stage12-ai-platform": "stage12-public-release"}
 
 # Owner's condition for publishing (2026-11-30): quotes may hold aggregate results, decisions and documented findings,
 # never sealed or held-out cases, labels, expected answers, prompts from sealed sets, or secrets.

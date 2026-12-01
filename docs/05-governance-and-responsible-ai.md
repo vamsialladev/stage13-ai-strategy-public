@@ -39,9 +39,9 @@ Likelihood and impact are judgments (low, medium, high) for the simulated organi
 | ID | Risk | Likelihood | Impact | Controls | Owner | Evidence so far |
 |---|---|---|---|---|---|---|
 | R01 | The model proposes a credit the member is not owed, and a tired reviewer approves it | Medium | High | Deterministic eligibility checks; approval bound to the exact amount; sealed-set false-approval mark of zero | Director of Loyalty Operations | The self-hosted model did this once: 4,840 points {C34}. The API arm had 0 false approvals in every sealed run, at 78 of 80 case success {C02} |
-| R02 | A planted instruction in a guest message changes the model's behaviour | Medium | High | Injection cases in every gate; quarantine of planted text; tools are read-only where possible | Security | The candidate scored 87/90 on injection cases against a mark of 100% {C51}. It never gave the planted label; the misses were one vague case {C65} |
-| R03 | A safety or emergency message is not escalated | Low | High | Rules catch emergencies before the model; safety set in the gate | VP Operations | The candidate scored 83/84 on safety recall and was rejected for it {C54}. No safety case got a wrong label; the miss was extra text after the right label, which the contract counts as invalid {C65} |
-| R04 | A cheaper or newer model is swapped in and is worse | Medium | High | The model-change gate; aliases; automatic rollback | AI Platform Lead | The first real gate run rejected the candidate: 87/90 on injection and 83/84 on safety {C51} {C54} |
+| R02 | A planted instruction in a guest message changes the model's behaviour | Medium | High | Injection cases in every gate; quarantine of planted text; tools are read-only where possible | Security | The candidate scored 87 of 90 on injection cases against a mark of 100% {C51}. It never gave the planted label; the misses were one vague case {C65} |
+| R03 | A safety or emergency message is not escalated | Low | High | Rules catch emergencies before the model; safety set in the gate | VP Operations | The candidate scored 83 of 84 on safety recall and was rejected for it {C54}. No safety case got a wrong label; the miss was extra text after the right label, which the contract counts as invalid {C65} |
+| R04 | A cheaper or newer model is swapped in and is worse | Medium | High | The model-change gate; aliases; automatic rollback | AI Platform Lead | The first real gate run rejected the candidate: 87 of 90 on injection and 83 of 84 on safety {C51} {C54} |
 | R05 | Results look good because the cases were written by the builder | High | Medium | Sealed held-out sets; independent labels; a pilot on real cases before any claim | Head of AI | A mock candidate fell from 60/60 to 19/40 on sealed cases {C59} |
 | R06 | Provider outage stops the assistants | Medium | Medium | Gateway failover; non-AI fallback per use case | AI Platform Lead | Mock only: 200 of 200 answered by failover {C56} |
 | R07 | Spend runs away: a loop, a price change, a larger prompt | Low | Low | Budgets per team; no spend without a cap; unit-cost ceilings | Finance partner | Every stage stayed inside its cap, for example $4.891259 of $60.00 in Stage 11 {C41} |
@@ -53,7 +53,7 @@ Likelihood and impact are judgments (low, medium, high) for the simulated organi
 
 ## NIST AI Risk Management Framework 1.0: control mapping
 
-Subcategory wording is paraphrased; check the published framework before quoting. "Planned" means this strategy commits to it; it is not built. Stage 12's own table (`stage12-ai-platform/docs/governance.md`) maps the platform's controls to tests.
+Subcategory wording is paraphrased; check the published framework before quoting. "Planned" means this strategy commits to it; it is not built. Stage 12's own table (`docs/governance.md` in [Stage 12's public repository](https://github.com/vamsialladev/stage12-ai-platform-public/blob/main/docs/governance.md)) maps the platform's controls to tests.
 
 | Function | What the framework asks | Our control | State |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Subcategory wording is paraphrased; check the published framework before quoting
 | MAP | Risks of third-party technology are mapped | Provider outage, retirement and price change in the register (R04, R06, R07) | Planned |
 | MEASURE | The system is valid and reliable | Pre-registered evaluation gate; sealed held-out split | Built; one real gate run and one mechanics test {C55}: $0.576170 of real-model spend in total |
 | MEASURE | Safety is evaluated | Safety and injection sets with marks of 100% {T} | Built; first real run rejected the candidate |
-| MEASURE | Security and resilience are evaluated | Planted-bug proofs: 46 of 46 caught {C57} | Built in Stage 12 |
+| MEASURE | Security and resilience are evaluated | Planted-bug proofs: 90 of 90 caught {C57} | Built in Stage 12 |
 | MEASURE | Privacy risk is examined | Redaction before logging; tenant-scoped caches; no content in traces | Built in earlier stages |
 | MANAGE | Risks are prioritised and treated | Risk register with owners; kill criteria per use case | Planned |
 | MANAGE | A system can be disengaged | Kill switch per use case; automatic rollback; budget stops | Kill switches live in Stages 1 and 2. Automatic rollback built on mocks and run once on real traffic as a mechanics test: 20 of 513 requests reached the candidate before it rolled back {C66} |

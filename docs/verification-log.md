@@ -78,6 +78,15 @@ A throwaway build in the session scratchpad with `python scripts/export_public.p
 | 35 | CI on pull request 1 after the fix, run 46736450479 | Green, all four jobs, gitleaks included. Pull request 1 merged (`dcebd57`) |
 | 36 | Refresh script tests (`tests/test_refresh_public.py`) | 9 passed, against local git repositories standing in for GitHub: mirror and removal, one commit on top with history kept, no commit when nothing changed, a failed guard or forbidden content stops before any commit, only `main` is published, no force option in the script |
 
+## Stage 12 public, 2026-12-01
+
+| # | Check | Result |
+|---|---|---|
+| 37 | Refresh commit `277985d` pushed to the public repository | Fast-forward `bcfa706..277985d`, no force |
+| 38 | Stage 12 citations against `vamsialladev/stage12-ai-platform-public` (clone at `1f09183`) | 17 entries, not the 14 reported earlier. 7 quotes were found as they stood. 10 entries quoted Stage 12's working notes, which the public copy leaves out; their results were found in the public run notes, ADR 0013 and the stored gate report and re-quoted from there. Stage 12's own correction changed one reading: the planted-label counts are now quoted from its ADR 0013, whose totals differ from the working notes. C57 moved to Stage 12's latest planted-bug proof: 90 of 90 {C57}. The per-1,000 gate costs are not public; the measured spend for the same requests is cited instead. No quote names a case or comes from a sealed path |
+| 39 | Number check against every source, then `--pin --write-register` | Pass: 57 citations, 88 quotes found, 364 numbers checked; 22 source files pinned |
+| 40 | `scripts\check.ps1` and markdown lint | Pass: 117 tests, none skipped (the source check now runs), coverage 87.27% against a gate of 70% {T}; 0 markdown issues |
+
 ### EU AI Act: what was read (2026-11-30)
 
 | Source | Result |

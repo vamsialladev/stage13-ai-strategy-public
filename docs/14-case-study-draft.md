@@ -38,7 +38,7 @@
 ## Three facts for the card
 
 - **Every number is checked.** The documents draw on 57 registry entries from earlier stages. A script confirms each quote is still in its source file and that each tagged line uses only those numbers.
-- **The strategy keeps the failures.** Self-hosting failed its quality rule twice (17 of 20 drafts, 85%, against 90%) {C35}, and the model gate rejected a cheaper model at 87/90 on its injection cases {C51}.
+- **The strategy keeps the failures.** Self-hosting failed its quality rule twice (17 of 20 drafts, 85%, against 90%) {C35}, and the model gate rejected a cheaper model at 87 of 90 on its injection cases {C51}.
 - **The budget is people, not tokens.** In the base projection, models and evaluation are $98.00 of a $1,008,098 first year. {M}
 
 ## The honest line (on the card or directly under it)
@@ -65,7 +65,7 @@ By Stage 12 the simulated hotel group had working assistants, an evaluation harn
 | Run AI where a person approves the outcome | Loyalty support: 78 of 80 case success and 0 false approvals in all six runs {C02} |
 | Fix the tools first | Legacy 41, non-AI 71, AI 78 right out of 80 {C11} |
 | Switch on prompt caching; refuse answer caching in claims work | 26.0% lower cost per case {C01}; 0 of 910 look-alike pairs share a correct answer {C09} |
-| No model change outside the gate | A cheaper model with level accuracy (96.7% against 96.9%) was rejected on safety and injection {C50} |
+| No model change outside the gate | A cheaper model with level accuracy (957 of 990 against 959 of 990) was rejected on safety and injection {C50} |
 | Templates for routine cases | $0.00056 a case against $0.00177 at the same quality {C48}; a dropped question about a colleague was fixed by a revised rule, 4/4 in a second look {C49} |
 | Stop self-hosting | 17 of 20 drafts (85%) against 90%, with a repeated false approval {C35} |
 | Agents read and recommend; people decide | Mock only: 17/18 wrong recoveries requested by a hostile script, 0/18 reached a person {C21} |

@@ -176,11 +176,11 @@ def entry(source: str, quote: str = "an aggregate result: 78/80") -> dict:
     "source",
     [
         "stage11-public-release/eval/sealed/heldout.jsonl",
-        "stage12-ai-platform/sealed/heldout_cases.jsonl",
+        "stage12-public-release/sealed/heldout_cases.jsonl",
         "stage11-public-release/results/live/live-a-heldout-r1/results.jsonl",
         "stage11-public-release/results/live/live-b-held-out-r2/summary.md",
         "loyalty-support-modernization/evaluations/labels/review.md",
-        "stage12-ai-platform/gate/expected-answers.md",
+        "stage12-public-release/gate/expected-answers.md",
     ],
 )
 def test_a_quote_from_a_sealed_or_held_out_path_fails(source: str) -> None:
@@ -205,16 +205,20 @@ def test_a_quote_holding_sealed_content_or_a_secret_fails(quote: str, kind: str)
     assert report.errors == [f"C99: a quote contains {kind}"]
 
 
-def test_a_private_repository_with_a_public_snapshot_must_not_be_cited() -> None:
+@pytest.mark.parametrize(
+    ("private", "public"),
+    [("stage11-draft-serving", "stage11-public-release"), ("stage12-ai-platform", "stage12-public-release")],
+)
+def test_a_private_repository_with_a_public_snapshot_must_not_be_cited(private: str, public: str) -> None:
     report = vn.Report()
-    vn.check_publishable({"C99": entry("stage11-draft-serving/docs/spend.md")}, report)
-    assert report.errors == ["C99: cite the public snapshot stage11-public-release/, not stage11-draft-serving/docs/spend.md"]
+    vn.check_publishable({"C99": entry(f"{private}/docs/spend.md")}, report)
+    assert report.errors == [f"C99: cite the public snapshot {public}/, not {private}/docs/spend.md"]
 
 
 def test_aggregate_quotes_from_documents_pass_and_the_register_says_where_each_is_published() -> None:
     entries = {
         "C01": entry("stage11-public-release/docs/m5-arm-b-report.md", "| Drafts | 228 of 240 | 230 of 240 |"),
-        "C02": entry("stage12-ai-platform/docs/session-handoff.md", "neither model meets the marks"),
+        "C02": entry("a-private-stage/docs/session-handoff.md", "neither model meets the marks"),
     }
     report = vn.Report()
     vn.check_publishable(entries, report)
@@ -252,7 +256,7 @@ def test_this_repository_passes_against_its_registry(capsys: pytest.CaptureFixtu
 
 def test_this_repository_passes_against_the_source_files_when_they_are_present(capsys: pytest.CaptureFixture) -> None:
     sources = vn.ROOT.parent
-    if not (sources / "stage12-ai-platform" / "README.md").is_file():
+    if not (sources / "stage12-public-release" / "README.md").is_file():
         pytest.skip("the earlier stages are not beside this repository (expected in CI)")
     assert vn.main(["--sources", str(sources)]) == 0
     assert "RESULT: PASS" in capsys.readouterr().out
