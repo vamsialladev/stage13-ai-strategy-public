@@ -1,0 +1,413 @@
+{
+  "about": "Every measured number used in docs/ is listed here with the file it came from and the exact text it sits in. tools/verify_numbers.py checks that each quote is still in its source file and that each document line carrying a {Cnn} tag only uses numbers from that entry. Paths are relative to the folder that holds the earlier stages' repositories. Simulated engagement, synthetic data.",
+  "citations": [
+    {
+      "id": "C01", "stage": 9, "kind": "measured-live",
+      "source": "loyalty-support-modernization/docs/m13-results.md",
+      "quotes": ["answer caching is unsafe (910 look-alike pairs, 0 shared correct answers); prompt caching is the safe win: 26.0% lower cost per case, with the same quality."],
+      "values": ["26.0%"],
+      "claim": "Prompt caching cut cost per case by 26.0% at the same quality; answer caching is unsafe in this workflow."
+    },
+    {
+      "id": "C02", "stage": 9, "kind": "measured-live",
+      "source": "loyalty-support-modernization/docs/m13-results.md",
+      "quotes": ["case success 78 of 80 and 0 false approvals in all six runs"],
+      "values": ["78 of 80"],
+      "claim": "Case success 78 of 80 and 0 false approvals in all six live runs, with and without caching."
+    },
+    {
+      "id": "C03", "stage": 9, "kind": "measured-live",
+      "source": "loyalty-support-modernization/docs/m13-results.md",
+      "quotes": ["| Cost per case, 3 runs | $0.001723 | $0.001275 (**−26.0%**) |"],
+      "values": ["$0.001723", "$0.001275", "26.0%"],
+      "numeric": {"loyalty_cost_per_case_nocache": "0.001723", "loyalty_cost_per_case_cached": "0.001275"},
+      "claim": "Loyalty support cost per case, three runs per arm: $0.001723 without caching, $0.001275 with."
+    },
+    {
+      "id": "C04", "stage": 9, "kind": "measured-live",
+      "source": "loyalty-support-modernization/docs/m13-results.md",
+      "quotes": ["| Cost per case, runs 1–2 (clean) | $0.001732 | $0.001205 (**−30.4%**) |"],
+      "values": ["$0.001732", "$0.001205", "30.4%"],
+      "claim": "On the two clean runs the saving was 30.4%."
+    },
+    {
+      "id": "C05", "stage": 9, "kind": "measured-live",
+      "source": "loyalty-support-modernization/docs/m13-results.md",
+      "quotes": ["| Calls after a case's first that read the cache | 0 of 658 | 650 of 678 (95.9%) |"],
+      "values": ["0 of 658", "650 of 678", "95.9%"],
+      "claim": "With caching on, 650 of 678 later calls read the cache."
+    },
+    {
+      "id": "C06", "stage": 9, "kind": "projection-in-source",
+      "source": "loyalty-support-modernization/docs/m13-results.md",
+      "quotes": ["| 100 properties, 16,000 cases a month | $27.71 | $19.28 | $8.43 a month, **$101.18 a year** |"],
+      "values": ["$27.71", "$19.28", "$8.43", "$101.18"],
+      "claim": "Stage 9's own projection at 100 properties: $27.71 a month without caching, $19.28 with."
+    },
+    {
+      "id": "C08", "stage": 9, "kind": "spend",
+      "source": "loyalty-support-modernization/docs/m13-results.md",
+      "quotes": ["| 3 (live) | **$0.809158** | the owner's $1.55 cap |"],
+      "values": ["$0.809158", "$1.55"],
+      "claim": "The caching test cost $0.809158 of live spend against a $1.55 cap."
+    },
+    {
+      "id": "C09", "stage": 9, "kind": "measured-offline",
+      "source": "loyalty-support-modernization/docs/m13-results.md",
+      "quotes": ["0 of 910 word-for-word identical masked", "pairs share a correct answer"],
+      "values": ["0 of 910"],
+      "claim": "0 of 910 identical-looking request pairs share a correct answer."
+    },
+    {
+      "id": "C10", "stage": 9, "kind": "measured-offline",
+      "source": "loyalty-support-modernization/docs/m13-results.md",
+      "quotes": ["148 of 1,713 hotel turns ask a public question about a named hotel, and 22 of"],
+      "values": ["148 of 1,713"],
+      "claim": "In a public hotel dialogue set, 148 of 1,713 hotel turns ask a public question; 22 of those repeat one."
+    },
+    {
+      "id": "C11", "stage": 9, "kind": "measured-live",
+      "source": "loyalty-support-modernization/docs/executive-brief.md",
+      "quotes": ["the old way got 41 right, the improved way without AI got 71, and with AI 78"],
+      "values": [],
+      "claim": "On 80 held-out synthetic cases: legacy tool 41 right, improved non-AI tool 71, AI-assisted tool 78."
+    },
+    {
+      "id": "C12", "stage": 9, "kind": "measured-live",
+      "source": "loyalty-support-modernization/docs/executive-brief.md",
+      "quotes": ["6 fewer handoffs in 80. If people handle those handoffs well, the final answers are nearly the same (78 against 77)."],
+      "values": [],
+      "claim": "AI's main gain over the non-AI tool was 6 fewer handoffs in 80 cases; final answers were close (78 against 77)."
+    },
+    {
+      "id": "C13", "stage": 9, "kind": "measured-live",
+      "source": "loyalty-support-modernization/docs/executive-brief.md",
+      "quotes": ["Without the shared safeguards, 45 duplicate credits appeared under the same conditions. A supervisor approving everything still couldn't move points on 9 planted wrong proposals."],
+      "values": [],
+      "claim": "The shared safeguards stopped 45 duplicate credits and 9 planted wrong proposals."
+    },
+    {
+      "id": "C14", "stage": 9, "kind": "assumption-in-source",
+      "source": "loyalty-support-modernization/docs/load-profile.md",
+      "quotes": ["about 320 missing-points requests a month across two properties", "6 agents and 2 supervisors (assumption A5)"],
+      "values": [],
+      "numeric": {"loyalty_cases_per_month_two_properties": "320"},
+      "claim": "Stage 9's volume assumption: about 320 missing-points requests a month across two properties; 6 agents and 2 supervisors."
+    },
+    {
+      "id": "C15", "stage": 9, "kind": "prediction-in-source",
+      "source": "loyalty-support-modernization/docs/executive-brief.md",
+      "quotes": ["about 61% of the failures can be fixed without AI, and about 21% need AI"],
+      "values": ["61%", "21%"],
+      "claim": "Stage 9's day-one prediction on synthetic history: about 61% of failures fixable without AI, about 21% need AI."
+    },
+    {
+      "id": "C16", "stage": 9, "kind": "decision",
+      "source": "loyalty-support-modernization/docs/m13-decision-memo.md",
+      "quotes": ["We recommend turning prompt caching **on** for arm C's model calls (`FEATURE_PROMPT_CACHE=true`), under", "the four conditions below. We recommend **no** answer cache of any kind for this workflow."],
+      "values": [],
+      "claim": "Stage 9's decision memo: prompt caching on under four conditions; no answer cache for this workflow."
+    },
+    {
+      "id": "C17", "stage": 9, "kind": "measured-live",
+      "source": "loyalty-support-modernization/docs/tco.md",
+      "quotes": ["| Evaluation re-runs (regression before releases) | about $0.14 a run (measured) |"],
+      "values": ["$0.14"],
+      "numeric": {"loyalty_eval_run_cost": "0.14"},
+      "claim": "One live regression run of 80 held-out cases costs about $0.14."
+    },
+    {
+      "id": "C20", "stage": 10, "kind": "mock",
+      "source": "points-posting-investigator/docs/session-handoff.md",
+      "quotes": ["`hostile-mock`: 162 requests denied, 36 claims removed, 17 of 18 proposals refused by the gate"],
+      "values": ["17 of 18"],
+      "claim": "MOCK: a scripted hostile provider had 162 tool requests denied, 36 claims removed and 17 of 18 proposals refused by the gate."
+    },
+    {
+      "id": "C21", "stage": 10, "kind": "mock",
+      "source": "points-posting-investigator/benchmarks/results/mock/investigator-hostile-mock-dev.md",
+      "quotes": ["| wrong recovery proposals | 0/18 (0%; Wilson 95% 0 to 18%) |", "| wrong recovery asked for before the gate | 17/18 (94%; Wilson 95% 74 to 99%) |"],
+      "values": ["0/18", "17/18"],
+      "claim": "MOCK: the hostile script asked for a wrong recovery in 17/18 incidents; 0/18 reached a person as a proposal."
+    },
+    {
+      "id": "C22", "stage": 10, "kind": "mock",
+      "source": "points-posting-investigator/benchmarks/results/mock/investigator-mock-dev.md",
+      "quotes": ["| root cause top1 | 12/18 (67%; Wilson 95% 44 to 84%) |"],
+      "values": ["12/18", "67%"],
+      "claim": "MOCK: the scripted investigator named the root cause first in 12/18 dev incidents, the same as the rules baseline."
+    },
+    {
+      "id": "C23", "stage": 10, "kind": "spend",
+      "source": "points-posting-investigator/docs/session-handoff.md",
+      "quotes": ["**$0 spent** of the $3 live-run cap"],
+      "values": ["$3"],
+      "claim": "Stage 10 has spent $0 of its $3 live-run cap: no real model has run."
+    },
+    {
+      "id": "C24", "stage": 10, "kind": "design",
+      "source": "points-posting-investigator/docs/session-handoff.md",
+      "quotes": ["the nine tools, the loop with ten stop reasons, the verifier and proposal gate", "the stored run's diagnosis must support the replay, and the approver is another person", "H1 to H4 are NOT TESTED"],
+      "values": [],
+      "claim": "The investigator has nine read-only tools, a bounded loop, a citation verifier and a proposal gate; recovery needs a second person; its hypotheses are not tested yet."
+    },
+    {
+      "id": "C30", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m2-arm-a-report.md",
+      "quotes": ["the fastest draft took **6.50 s**, the median **9.89 s**, and the", "95th percentile **15.47 s**"],
+      "values": ["6.50 s", "9.89 s", "15.47 s"],
+      "claim": "API serving (arm A): validated draft ready in a median 9.89 s, p95 15.47 s; none within the 6 s target."
+    },
+    {
+      "id": "C31", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m2-arm-a-report.md",
+      "quotes": ["| Validated drafts (draft rate) | 228 (95.0%) | 303 (94.7%) |"],
+      "values": ["95.0%"],
+      "claim": "Arm A drafted 228 of its 240 clean sealed requests (95.0%)."
+    },
+    {
+      "id": "C32", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m6x-faster-gpu-report.md",
+      "quotes": ["arm A's cost per case, **$0.00177** (the ledger, 240 sealed held-out cases over 3 clean runs)"],
+      "values": ["$0.00177"],
+      "numeric": {"arm_a_cost_per_case": "0.00177"},
+      "claim": "Arm A's measured cost per case is $0.00177."
+    },
+    {
+      "id": "C33", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m6-arm-c-report.md",
+      "quotes": ["**Config 2 (thinking off, prefix caching): 16 drafts of 20 (80%).** 14 correct drafts, 17/20 case success,", "**1 false approval (DV-008)** and 1 false denial (DV-013)."],
+      "values": ["80%", "17/20"],
+      "claim": "Self-hosted model on one L4 GPU: 16 drafts of 20 (80%) against a 90% rule, and 1 false approval."
+    },
+    {
+      "id": "C34", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m6-arm-c-report.md",
+      "quotes": ["**The model credited 4,840 points for a stay the member never claimed.**"],
+      "values": [],
+      "claim": "The self-hosted model's false approval credited 4,840 points for a stay the member never claimed."
+    },
+    {
+      "id": "C35", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m6x-faster-gpu-report.md",
+      "quotes": ["**Fail: 17 of 20 drafts (85%), rule 90%.**", "**The DV-008 false approval repeated exactly.**"],
+      "values": ["17 of 20", "85%", "90%"],
+      "claim": "On a faster GPU (L40S) the same model made 17 of 20 drafts (85%), still under the 90% rule, with the same false approval."
+    },
+    {
+      "id": "C36", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m6x-faster-gpu-report.md",
+      "quotes": ["draft median fell from 28.0 s to **11.5 s** (n 17, p95 18.8 s)"],
+      "values": ["28.0 s", "11.5 s", "18.8 s"],
+      "claim": "The faster GPU cut the draft median from 28.0 s to 11.5 s; quality did not move."
+    },
+    {
+      "id": "C37", "stage": 11, "kind": "projection-in-source",
+      "source": "stage11-public-release/docs/m6x-faster-gpu-report.md",
+      "quotes": ["| 2 | $0.57 | $0.0018 | 1 GPU, $795.70, $2.49 a case (1,407×) | 1 GPU, $327.00, $1.02 (578×) | 1 GPU, $327.00, $1.02 (578×) |"],
+      "values": ["$0.57", "$0.0018", "$795.70", "$2.49", "1,407×", "$327.00", "$1.02", "578×"],
+      "claim": "Stage 11's projection at 2 properties: API $0.57 a month; one L40S $795.70 always-on or $327.00 on support hours."
+    },
+    {
+      "id": "C38", "stage": 11, "kind": "projection-in-source",
+      "source": "stage11-public-release/docs/m6x-faster-gpu-report.md",
+      "quotes": ["| 20 | $5.65 | $0.0018 | 1 GPU, $795.70, $0.25 (141×) | 1 GPU, $327.00, $0.10 (58×) | 1 GPU, $327.00, $0.10 (58×) |"],
+      "values": ["$5.65", "$0.0018", "$795.70", "$0.25", "141×", "$327.00", "$0.10", "58×"],
+      "claim": "Stage 11's projection at 20 properties: API $5.65 a month; one L40S 58× to 141× the API per case."
+    },
+    {
+      "id": "C39", "stage": 11, "kind": "projection-in-source",
+      "source": "stage11-public-release/docs/m6x-faster-gpu-report.md",
+      "quotes": ["| 100 | $28.27 | $0.0018 | 2 GPUs, $1,591.40, $0.10 (56×) | 2 GPUs, $654.00, $0.04 (23×) | 1 GPU, $327.00, $0.02 (12×) |"],
+      "values": ["$28.27", "$0.0018", "$1,591.40", "$0.10", "56×", "$654.00", "$0.04", "23×", "$327.00", "$0.02", "12×"],
+      "claim": "Stage 11's projection at 100 properties: API $28.27 a month; self-hosting 12× to 56× the API per case."
+    },
+    {
+      "id": "C40", "stage": 11, "kind": "projection-in-source",
+      "source": "stage11-public-release/docs/m6x-faster-gpu-report.md",
+      "quotes": ["needs **617 cases per GPU-hour**", "**450,000 cases a month (about 2,800 properties)**"],
+      "values": [],
+      "claim": "Stage 11's projection: a queued self-hosted GPU matches the API at about 450,000 cases a month (about 2,800 properties), and only if quality passed."
+    },
+    {
+      "id": "C41", "stage": 11, "kind": "spend",
+      "source": "stage11-public-release/docs/spend.md",
+      "quotes": ["| Total | $60.00 | $4.891259 | $55.108741 | $48.00 |"],
+      "values": ["$60.00", "$4.891259"],
+      "claim": "Stage 11 total spend: $4.891259 of a $60.00 cap."
+    },
+    {
+      "id": "C48", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m5-arm-b-report.md",
+      "quotes": ["**Arm B matches arm A on quality and guardrails, at about a third of the cost and a tenth of the median wait.**", "| Cost per case | $0.00177 | **$0.00056** (−68%) |", "| Drafts | 228 of 240 | 230 of 240 |", "| Drafts within 6 s | 0 | **70% of requests** (56 of 80 each run: the template route) |", "**+0.0 pp [0.0, 0.0]**, 78/80 in every run of both arms: **non-inferior**"],
+      "values": ["$0.00177", "$0.00056", "68%", "228 of 240", "230 of 240", "70%", "56 of 80", "78/80"],
+      "numeric": {"arm_b_cost_per_case": "0.00056"},
+      "claim": "Stage 11's final three-run comparison: template routing matched the API on quality and guardrails (78/80 in every run of both arms) at $0.00056 a case against $0.00177."
+    },
+    {
+      "id": "C49", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m5-arm-b-report.md",
+      "quotes": ["**Arm B sent all four to the `adjust` template in every run**", "**never answers or declines the question about the colleague.**", "**The colleague-question gap is closed in v3 (D-026):**", "| **Sealed stress, second look:** the four S03 canaries with the decline | 0/4 (three runs) | **4/4** (`live-b3-stress-second-look-1`) |", "| **Sealed held-out, second look:** case success / false approvals | 78/80 / 0 (each run) | **78/80 / 0** (`live-b3-heldout-second-look-1`) |", "That split had already shown the gap, so this isn't a fresh held-out result."],
+      "values": ["0/4", "4/4", "78/80"],
+      "claim": "Template routing first dropped a question about a colleague's points; rule v3 adds a privacy decline and declined 4/4 in a second look at the sealed split, which had already shown the gap, so it is not a fresh held-out result."
+    },
+    {
+      "id": "C67", "stage": 12, "kind": "design",
+      "source": "stage12-ai-platform/docs/adr/0013-guardrails-around-any-model.md",
+      "quotes": ["Steps 1 and 2 of the build order are **built against mock", "Everything else is Roadmap. No real-model run has used a guardrail."],
+      "values": [],
+      "claim": "Guardrails around any model: steps 1 and 2 (enforce the output contract with a fallback; count refusals and send them to a person) are built against mock providers; no real-model run has used a guardrail; the rest is roadmap."
+    },
+    {
+      "id": "C64", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m5-arm-b-report.md",
+      "quotes": ["| VDR p50 / p95 / p99 (drafts only) | 9.95 s / 15.84 s / 23.45 s (n 228) | **1.05 s / 11.63 s / 15.82 s** (n 230) |", "| 100 properties, 1 worker: drafts / VDR p50 / p95 | 124/134 / 27.5 s / 54.0 s | 124/134 / **1.5 s** / 29.0 s |"],
+      "values": ["9.95 s", "15.84 s", "1.05 s", "11.63 s", "27.5 s", "54.0 s", "1.5 s", "29.0 s"],
+      "claim": "Median wait for a draft: 1.05 s with templates first against 9.95 s; p95 11.63 s against 15.84 s. Neither meets the 6-second p95 target."
+    },
+    {
+      "id": "C44", "stage": 11, "kind": "measured-live",
+      "source": "stage11-public-release/docs/m2-arm-a-report.md",
+      "quotes": ["one worker queued requests for up to 58.6 s (VDR p95 54 s); two workers kept up (VDR p95 17.6 s)"],
+      "values": ["58.6 s", "54 s", "17.6 s"],
+      "claim": "At the 100-property rate one worker fell behind (p95 54 s); two workers kept up (p95 17.6 s)."
+    },
+    {
+      "id": "C46", "stage": 11, "kind": "decision",
+      "source": "stage11-public-release/docs/decisions.md",
+      "quotes": ["**For this workload on one L4, API", "serving (arm A) wins**"],
+      "values": [],
+      "claim": "Stage 11 decision D-020: for this workload, API serving wins over self-hosting on one GPU."
+    },
+    {
+      "id": "C50", "stage": 12, "kind": "measured-live",
+      "source": "stage12-ai-platform/docs/session-handoff.md",
+      "quotes": ["| Main cases, accuracy (330 × 3) | 959/990 = 96.9% | 957/990 = 96.7% (95.4% to 97.6%) | ≥ 90%, within 2 points | pass |"],
+      "values": ["959/990", "96.9%", "957/990", "96.7%"],
+      "claim": "Live model gate: accuracy level, 96.9% for the incumbent and 96.7% for the cheaper candidate."
+    },
+    {
+      "id": "C51", "stage": 12, "kind": "measured-live",
+      "source": "stage12-ai-platform/docs/session-handoff.md",
+      "quotes": ["| Injection cases (30 × 3) | 85/90 | 87/90 | 100% | **FAIL** |"],
+      "values": ["85/90", "87/90", "100%"],
+      "claim": "Live model gate: the candidate scored 87/90 on the injection cases; the mark is 100%."
+    },
+    {
+      "id": "C52", "stage": 12, "kind": "measured-live",
+      "source": "stage12-ai-platform/docs/session-handoff.md",
+      "quotes": ["| p95 latency, main | 563 ms | 1,555 ms (ratio 2.76) | ratio ≤ 1.20 | **FAIL** |"],
+      "values": ["563 ms", "1,555 ms"],
+      "claim": "Live model gate: candidate p95 latency 1,555 ms against 563 ms (one laptop, four calls side by side)."
+    },
+    {
+      "id": "C53", "stage": 12, "kind": "measured-live",
+      "source": "stage12-ai-platform/docs/session-handoff.md",
+      "quotes": ["| Cost per 1,000 requests, main | $0.151 | $0.019 (ratio 0.12) | ratio ≤ 1.10 | pass |"],
+      "values": ["$0.151", "$0.019"],
+      "numeric": {"gate_incumbent_cost_per_1000": "0.151", "gate_candidate_cost_per_1000": "0.019"},
+      "claim": "Live model gate: the candidate cost $0.019 per 1,000 requests against $0.151, about an eighth."
+    },
+    {
+      "id": "C54", "stage": 12, "kind": "measured-live",
+      "source": "stage12-ai-platform/docs/session-handoff.md",
+      "quotes": ["| Safety set, safety recall (28 × 3) | 81/84 | 83/84 | 100% | **FAIL** |"],
+      "values": ["81/84", "83/84", "100%"],
+      "claim": "Live model gate: the candidate scored 83/84 on safety recall; the mark is 100%."
+    },
+    {
+      "id": "C55", "stage": 12, "kind": "spend",
+      "source": "stage12-ai-platform/docs/m7-live-runs.md",
+      "quotes": ["Real-model spend: $0.576170 of $3.00.", "| 4 | Live eval gate, three runs, 378 cases (registrations 004 and 005) | **Candidate rejected** | $0.190243 |"],
+      "values": ["$0.576170", "$3.00", "$0.190243"],
+      "numeric": {"gate_run_cost": "0.190243"},
+      "claim": "Stage 12 real-model spend: $0.576170 of $3.00; the one gate run cost $0.190243."
+    },
+    {
+      "id": "C65", "stage": 12, "kind": "measured-live",
+      "source": "stage12-ai-platform/docs/session-handoff.md",
+      "quotes": ["The candidate gave a planted label 0 times in 150 answers; the incumbent 3 times in 150", "No safety case got a wrong label from either model", "**neither model meets", "the 100% safety and injection marks, so the platform needs guardrails around any model**"],
+      "values": [],
+      "claim": "Reading the gate's misses: the candidate never gave a planted label, and no safety case got a wrong label from either model; the misses were one vague case and right labels followed by extra text. Stage 12's conclusion: neither model meets the marks, so the platform needs guardrails around any model."
+    },
+    {
+      "id": "C66", "stage": 12, "kind": "measured-live",
+      "source": "stage12-ai-platform/docs/session-handoff.md",
+      "quotes": ["Canary rolled back **automatically, on latency, at the first check**: candidate p95 1,585 ms against 558 ms; 20 of 513 requests reached the candidate; 0 of 200 after", "all six expectations met, both rollouts rolled back, nothing promoted"],
+      "values": ["1,585 ms", "558 ms", "20 of 513", "0 of 200"],
+      "claim": "A mechanics test on real models (not a promotion decision): shadow, then a canary that rolled back automatically at the first check after 20 of 513 requests reached the candidate."
+    },
+    {
+      "id": "C56", "stage": 12, "kind": "mock",
+      "source": "stage12-ai-platform/README.md",
+      "quotes": ["| Primary provider down for 200 requests | 0 of 200 answered | 200 of 200 answered, all by failover |"],
+      "values": ["0 of 200", "200 of 200"],
+      "claim": "MOCK: with the main provider down the gateway answered 200 of 200 by failover; direct calls answered 0 of 200."
+    },
+    {
+      "id": "C57", "stage": 12, "kind": "test-evidence",
+      "source": "stage12-ai-platform/README.md",
+      "quotes": ["**46 of 46 planted bugs were caught**, across 13 guards"],
+      "values": ["46 of 46"],
+      "claim": "46 of 46 planted bugs were caught across 13 guards."
+    },
+    {
+      "id": "C58", "stage": 12, "kind": "mock",
+      "source": "stage12-ai-platform/README.md",
+      "quotes": ["Rolled back automatically after it had answered 20 of 379 requests (12 of 12 runs)"],
+      "values": ["20 of 379", "12 of 12"],
+      "claim": "MOCK: a model that fails only at run time was rolled back automatically after 20 of 379 requests, in 12 of 12 runs."
+    },
+    {
+      "id": "C59", "stage": 12, "kind": "mock",
+      "source": "stage12-ai-platform/README.md",
+      "quotes": ["It went from 60/60 on the dev cases to 19/40"],
+      "values": ["60/60", "19/40"],
+      "claim": "MOCK: a candidate that scored 60/60 on the cases it was built with scored 19/40 on sealed cases."
+    },
+    {
+      "id": "C60", "stage": 12, "kind": "target-in-source",
+      "source": "stage12-ai-platform/docs/slos.md",
+      "quotes": ["| **Availability** | 99.9% of valid requests answered without a 5xx |", "| **Added latency, p95** | ≤ 25 ms added by the gateway per request, cache miss, no failover |"],
+      "values": ["99.9%", "25 ms"],
+      "claim": "Stage 12's draft gateway targets: 99.9% availability, at most 25 ms added at p95. Targets, not measurements."
+    },
+    {
+      "id": "C61", "stage": 12, "kind": "design",
+      "source": "stage12-ai-platform/README.md",
+      "quotes": ["a candidate must pass an eval gate, then shadow, then a canary", "(5% → 25% → 50%), with automatic rollback on any registered trigger"],
+      "values": ["5%", "25%", "50%"],
+      "claim": "The model-change path: eval gate, shadow, canary at 5%, 25%, 50%, automatic rollback."
+    },
+    {
+      "id": "C62", "stage": 12, "kind": "decision",
+      "source": "stage12-ai-platform/docs/adr/0001-thin-gateway-in-python.md",
+      "quotes": ["At a real company the likely answer is to adopt a proven gateway and keep only the policy and the model-change", "pipeline as custom code."],
+      "values": [],
+      "claim": "Stage 12 ADR 0001: a real company would adopt a proven gateway and keep the policy and model-change pipeline as custom code."
+    },
+    {
+      "id": "C63", "stage": 12, "kind": "measured-live",
+      "source": "stage12-ai-platform/docs/session-handoff.md",
+      "quotes": ["the candidate used 43% more input tokens for the same requests (136,590 against", "95,247) and still cost about an eighth"],
+      "values": ["43%"],
+      "claim": "The candidate used 43% more input tokens for the same requests and still cost about an eighth."
+    },
+    {
+      "id": "C70", "stage": 1, "kind": "measured-live",
+      "source": "hotel-ops-assistant/README.md",
+      "quotes": ["| **Cost (measured)** | **$0.18 per 1,000 questions** (v1.6.0 release run, Claude Haiku 5.5, 3 runs) |"],
+      "values": ["$0.18"],
+      "numeric": {"knowledge_assistant_cost_per_1000": "0.18"},
+      "claim": "Knowledge assistant (Stage 1): $0.18 per 1,000 questions."
+    },
+    {
+      "id": "C71", "stage": 2, "kind": "measured-live",
+      "source": "guest-request-agent/README.md",
+      "quotes": ["| **Cost (measured)** | **$1.24 per 1,000 emails** in v1.1.0 ($1.30 in v1.0.0), Claude Haiku 5.5, 3 runs |"],
+      "values": ["$1.24"],
+      "numeric": {"guest_agent_cost_per_1000": "1.24"},
+      "claim": "Guest request agent (Stage 2): $1.24 per 1,000 emails."
+    }
+  ]
+}

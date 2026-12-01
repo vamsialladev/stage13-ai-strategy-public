@@ -1,0 +1,14 @@
+# Link check (CI job "Link check"). A broken link fails the job.
+# This repository is private, so its own github.com pages answer 404 to an anonymous checker.
+# Remove that line if the repository is ever made public.
+exclude = [
+    '^https://github\.com/vamsialladev/stage13-ai-strategy-public',
+    # LinkedIn answers automated checkers with status 999.
+    '^https://www\.linkedin\.com/',
+    # The Council's site answered an automated request with 403 on 2026-11-30 (local link check).
+    '^https://www\.consilium\.europa\.eu/',
+]
+max_retries = 2
+timeout = 20
+accept = ["200..=299", "429"]
+no_progress = true

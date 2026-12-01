@@ -1,0 +1,136 @@
+{
+  "pins": {
+    "loyalty-support-modernization/docs/m13-results.md": {
+      "sha256": "8519bbc4dfe93321c62f1534c902b5afbc04bb18dde9f9a0e53ea4097e37715a",
+      "repo_head": "5384f7b796308ef0e576ae472137effdab735bab",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "loyalty-support-modernization/docs/executive-brief.md": {
+      "sha256": "15ce251f3d38fa9c62bdadd13b033c3dcb7131c29a9563c19ffe59cdb875bcd1",
+      "repo_head": "5384f7b796308ef0e576ae472137effdab735bab",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "loyalty-support-modernization/docs/load-profile.md": {
+      "sha256": "12a3fba437963632d4e949a6a522dae8f79040b5e1a25c5c864aab4a20bd13b5",
+      "repo_head": "5384f7b796308ef0e576ae472137effdab735bab",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "loyalty-support-modernization/docs/m13-decision-memo.md": {
+      "sha256": "f1ff03d46b13fd231fef855dc3e15242cc317dd8be0313f423ee990b187bf3c5",
+      "repo_head": "5384f7b796308ef0e576ae472137effdab735bab",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "loyalty-support-modernization/docs/tco.md": {
+      "sha256": "74cf9f8e0ac62a014857edf5cce3ed1b4b200cdfe4d79f8d4c77e799282fa8b6",
+      "repo_head": "5384f7b796308ef0e576ae472137effdab735bab",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "points-posting-investigator/docs/session-handoff.md": {
+      "sha256": "48b8469d0efdf42c9bec08e036fb14f812f67e0e1ed3b67e051832b5830f6f6b",
+      "repo_head": "9142c3cdc7716f0f7b40e4cb7a64af9ba543d0fc",
+      "repo_branch": "m3/phase7-followups",
+      "committed_unchanged": true
+    },
+    "points-posting-investigator/benchmarks/results/mock/investigator-hostile-mock-dev.md": {
+      "sha256": "26c3fbcf29afd4444760ec8d2f510df54d9a4e9d3260322147a9b58d696109f6",
+      "repo_head": "9142c3cdc7716f0f7b40e4cb7a64af9ba543d0fc",
+      "repo_branch": "m3/phase7-followups",
+      "committed_unchanged": true
+    },
+    "points-posting-investigator/benchmarks/results/mock/investigator-mock-dev.md": {
+      "sha256": "9f07ab0c3a0209499a9e82fa295c80ca7eea2dc584fa6c5514dfa6ca3e47e658",
+      "repo_head": "9142c3cdc7716f0f7b40e4cb7a64af9ba543d0fc",
+      "repo_branch": "m3/phase7-followups",
+      "committed_unchanged": true
+    },
+    "stage11-public-release/docs/m2-arm-a-report.md": {
+      "sha256": "3f145a70c6e2ecda7d22f03b8c0a8639bf03990f4755513fda2afad5f99bea69",
+      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "stage11-public-release/docs/m6x-faster-gpu-report.md": {
+      "sha256": "6fc849a543679c0763ca0465e6a99326d362a6fb152fe5a1e7dc0c892d9a33b9",
+      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "stage11-public-release/docs/m6-arm-c-report.md": {
+      "sha256": "eac5d47464138381658bfb9f3e93e44d783040d79d95756a8fa9fe266b880ca8",
+      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "stage11-public-release/docs/spend.md": {
+      "sha256": "e3b9ef34e6ee06707cdd1b552355d2b056ceac1d08d90835d962fd7554e87d3d",
+      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "stage11-public-release/docs/m5-arm-b-report.md": {
+      "sha256": "2ba24038ba33387df31fa170af7ff3039b2dac5460a8496426303cbf441fe290",
+      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "stage12-ai-platform/docs/adr/0013-guardrails-around-any-model.md": {
+      "sha256": "8c6ffec049b7adbde504d4eca1064f07c6c110b261354c4fbf79b1d7a178d2c0",
+      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
+      "repo_branch": "feat/live-run-script",
+      "committed_unchanged": true
+    },
+    "stage11-public-release/docs/decisions.md": {
+      "sha256": "cff4d5367196334a1bc02fcb05611fed54423f30f74db8c604f5977776052b7e",
+      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
+      "repo_branch": "main",
+      "committed_unchanged": true
+    },
+    "stage12-ai-platform/docs/session-handoff.md": {
+      "sha256": "4050c88127c44e5d511f3368d31e835ded3c317d9384a1fd771c1f3612fafa40",
+      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
+      "repo_branch": "feat/live-run-script",
+      "committed_unchanged": true
+    },
+    "stage12-ai-platform/docs/m7-live-runs.md": {
+      "sha256": "8010e2269b3d89e0baca8403c5a5a490166124593123bd264e22e6124cbc49af",
+      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
+      "repo_branch": "feat/live-run-script",
+      "committed_unchanged": true
+    },
+    "stage12-ai-platform/README.md": {
+      "sha256": "06410f181f27096aaabc598a5275a4d3eca7abc775aa020dc8d0ef6f3b1eaab3",
+      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
+      "repo_branch": "feat/live-run-script",
+      "committed_unchanged": true
+    },
+    "stage12-ai-platform/docs/slos.md": {
+      "sha256": "dd2418a4bfbb739c9c2d5496823d28119ee35ac2724688f26de140a90fe8b181",
+      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
+      "repo_branch": "feat/live-run-script",
+      "committed_unchanged": true
+    },
+    "stage12-ai-platform/docs/adr/0001-thin-gateway-in-python.md": {
+      "sha256": "fee33882c8024514a6053e6e33f259b67858797aed76aa371ef2795d304e4191",
+      "repo_head": "20be9ed009e25a3121eb2807ac46665269d7b26e",
+      "repo_branch": "feat/live-run-script",
+      "committed_unchanged": true
+    },
+    "hotel-ops-assistant/README.md": {
+      "sha256": "f210d1edf25c6a18500ab54687c6fa20bb7530993d4740fe98900e90d88d38bf",
+      "repo_head": "a5b55fcdbfbdb993663ea0b23bba6f154cd088bc",
+      "repo_branch": "chore/github-standards",
+      "committed_unchanged": true
+    },
+    "guest-request-agent/README.md": {
+      "sha256": "4ab890843eeec709471e553eb113198a6bb9bb2043f61213b09c433d82999424",
+      "repo_head": "9d6444755a620528be47df888de399104220cd14",
+      "repo_branch": "chore/github-standards",
+      "committed_unchanged": true
+    }
+  }
+}

@@ -1,0 +1,7 @@
+python : No known vulnerabilities found
+At line:1 char:774
++ ... ect -Last 4; python -m pip_audit -r requirements-dev.txt *>&1 | Tee-O ...
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No known vulnerabilities found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

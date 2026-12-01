@@ -1,0 +1,4 @@
+markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
+Finding: **/*.md !node_modules
+Linting: 23 files
+Summary: 0 issues in 0 files

@@ -1,0 +1,51 @@
+
+== Lint (ruff check)
+All checks passed!
+
+== Format (ruff format --check)
+33 files already formatted
+
+== Tests (pytest, coverage gate 70%)
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0
+rootdir: <repository>
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.11.0, platformdirs-4.13.5, cov-7.1.0
+collected 104 items
+
+tests\test_cost_model.py ....................                            [ 19%]
+tests\test_export_public.py ................                             [ 34%]
+tests\test_portfolio_and_links.py .....................                  [ 54%]
+tests\test_verify_numbers.py ........................................... [ 96%]
+....                                                                     [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                       Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------
+tools\check_links.py          98     22     44      7    75%   49, 80-89, 106, 111, 114, 117-121, 127-128, 134
+tools\cost_model.py          213      7     40      3    96%   314-315, 318-321, 325
+tools\portfolio_score.py      81     11     28      7    83%   73, 75, 134-135, 138-139, 140->142, 143-146, 150
+tools\verify_numbers.py      238     31    114     11    87%   110->109, 147-151, 155-171, 176-177, 182, 184, 330-332, 338-340, 342, 347, 349, 358-359, 365
+----------------------------------------------------------------------
+TOTAL                        630     71    226     28    87%
+Required test coverage of 70% reached. Total coverage: 87.27%
+============================= 104 passed in 2.36s =============================
+
+== Cost model output is current
+PASS  docs/generated/cost-model.md matches a fresh run
+
+== Use-case ranking is current
+PASS  15 candidates ranked; the stored table matches and the portfolio names each one
+
+== Links
+Internal links 189 (0 broken); external links 15 (not requested)
+RESULT: PASS
+
+== Numbers against their sources
+Citations 57 (57 used), quotes checked against sources 88, values 128, documents 19, tagged lines 262, numbers checked 364.
+RESULT: PASS
+
+ALL CHECKS PASSED

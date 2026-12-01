@@ -1,0 +1,26 @@
+[project]
+name = "stage13-ai-strategy"
+version = "1.0.0"
+description = "AI strategy and operating model for a simulated hotel group: documents and the tools that check their numbers."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Vamsi Alla" }]
+
+[tool.ruff]
+line-length = 150  # the tools build Markdown table rows; a row reads best on one line
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools"]
+addopts = "-ra --cov=tools --cov-report=term-missing --cov-fail-under=70"
+
+[tool.coverage.run]
+branch = true

@@ -1,0 +1,106 @@
+# Verification log
+
+> Stage 13 of a simulated hotel-group engagement; synthetic data. Every check run on this repository, with its command and result. Full outputs are under `results/local/`. GitHub Actions was blocked by billing, so every row is a local run on the owner's laptop, not CI. Tags: `{T}` target.
+
+## Final run, 2026-11-30 04:15 UTC
+
+Output: `results/local/check-2026-11-30.txt`, `results/local/markdownlint-2026-11-30.txt`, `results/local/pip-audit-2026-11-30.txt`.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 1 | Lint | `python -m ruff check .` | Pass: no findings |
+| 2 | Format | `python -m ruff format --check .` | Pass: 29 files already formatted |
+| 3 | Tests | `python -m pytest` | Pass: 69 passed, 0 skipped, coverage 85.62% of `tools/` against a gate of 70% {T} |
+| 4 | Cost model output is current | `python tools/cost_model.py --check` | Pass |
+| 5 | Use-case ranking is current | `python tools/portfolio_score.py --check` | Pass: 15 candidates; the portfolio document names each one |
+| 6 | Links | `python tools/check_links.py --external` | Pass: 177 internal links, 0 broken. 3 external links requested once; LinkedIn answered 999, which it does to every automated checker (warning only) |
+| 7 | Numbers against their sources | `python tools/verify_numbers.py` | Pass: 54 citations, all used; 77 quotes found in their source files; 121 values inside their quotes; 17 documents; 241 tagged lines; 331 numbers checked |
+| 8 | Markdown lint | `npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"` | Pass: 23 files, 0 issues |
+| 9 | Dependency audit | `python -m pip_audit -r requirements-dev.txt` | Pass: no known vulnerabilities |
+
+## Second run, 2026-11-30 05:33 UTC (after the EU AI Act check and the sensitivity tables)
+
+Output: `results/local/check-2026-11-30-b.txt`, `results/local/markdownlint-2026-11-30-b.txt`.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 10 | Lint and format | `python -m ruff check .`; `python -m ruff format --check .` | Pass |
+| 11 | Tests | `python -m pytest` | Pass: 74 passed, 0 skipped, coverage 86.74% against a gate of 70% {T} |
+| 12 | Generated files current | `python tools/cost_model.py --check`; `python tools/portfolio_score.py --check` | Pass, both |
+| 13 | Links | `python tools/check_links.py --external` | Pass: 181 internal links, 0 broken. 15 external links requested once; LinkedIn answered 999 and the Council's press page 403 (warnings; both refuse automated requests) |
+| 14 | Numbers against their sources | `python tools/verify_numbers.py` | Pass: 56 citations, all used; 83 quotes found in their source files; 125 values inside their quotes; 17 documents; 354 numbers checked |
+| 15 | Markdown lint | `npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"` | Pass: 23 files, 0 issues |
+
+## Third run, 2026-11-30 19:13 UTC (source statement for the EU AI Act; EUR-Lex check skipped)
+
+Output: `results/local/check-2026-11-30-c.txt`.
+
+| # | Check | Command | Result |
+|---|---|---|---|
+| 16 | Everything in `scripts\check.ps1` | `powershell -ExecutionPolicy Bypass -File scripts\check.ps1` | Pass: lint, format, 74 tests (coverage 86.74% against a gate of 70% {T}), generated files current, 184 internal links with 0 broken, numbers |
+| 17 | Numbers against their sources | `python tools/verify_numbers.py` | Pass after two updates: 57 citations, all used; 88 quotes found; 362 numbers checked |
+| 18 | Markdown lint | `npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"` | Pass: 0 issues |
+| 19 | No claim of a EUR-Lex verification | A search of every document, and of the draft site page, for "verified against" or "checked against" with EUR-Lex or "official" | Only negations ("Not verified directly against EUR-Lex") and the owner's original instruction, quoted in the decision log |
+
+Before row 17 passed, the number check failed twice, both because Stage 11 had moved on: its spend total changed, and its arm B report now says the colleague-question gap is closed by rule v3 (a second look at the sealed split, not a fresh held-out result). Stage 12 had also built two guardrail steps against mocks. The documents were updated to match each.
+
+## Public snapshot dry run, 2026-11-30
+
+A throwaway build in the session scratchpad with `python scripts/export_public.py --out <scratchpad folder>`. Nothing was created on GitHub and nothing was pushed. Plan: [public-snapshot-plan.md](public-snapshot-plan.md).
+
+| # | Check | Result |
+|---|---|---|
+| 20 | Export | 49 files kept, 3 left out (the working notes, the export script and its test), 5 rewritten; scan clean; one local commit by the noreply address, no remote |
+| 21 | The scan's own test, before the first build | **Failed** on its first run: three saved pytest outputs printed the repository's folder on the author's laptop. The export now writes it as `<repository>`, with a test |
+| 22 | Snapshot: lint, format, markdown lint | Pass |
+| 23 | Snapshot: tests | Pass after this section was added (the first build failed one test: the plan linked here before this section existed). One test skips by design: the source check needs the earlier stages beside the repository |
+| 24 | Snapshot: generated files, links | Pass |
+| 25 | Snapshot: number check with `--registry-only` | Pass; it prints that the sources were NOT RUN, as designed |
+| 26 | Snapshot: search for local paths, the private email, secret shapes | 0 hits |
+| 27 | Not run | gitleaks (not installed; it runs in CI on the first push) |
+
+## Before the public release, 2026-12-01
+
+| # | Check | Result |
+|---|---|---|
+| 28 | Publishing condition (`check_publishable`) on the 57 citations | Failed on all 17 Stage 11 citations while they pointed at the private repository; passed once they pointed at the public snapshot, where every quote was found. No citation comes from a sealed or held-out path |
+| 29 | Release build, searched for local paths, the private email, secret shapes, sealed case IDs and Stage 11's seed | **Caught a leak before anything was pushed:** the first version of the publishing check carried Stage 11's private sealed-split seed as a literal pattern, and its test used a real sealed case ID. Both would have gone public. The check now looks for any seed literal, the test uses a made-up ID, and the export's own scan (which never goes public) refuses the real seed and real sealed IDs. The release was rebuilt |
+| 30 | Release build checks after the fix | See the public repository's first CI run |
+
+### EU AI Act: what was read (2026-11-30)
+
+| Source | Result |
+|---|---|
+| EUR-Lex, three addresses for Regulation (EU) 2024/1689, and the Official Journal PDF | Not readable by the automated reader: an empty response each time. Not retried in a loop |
+| European Commission AI Act Service Desk: Articles 2, 3, 4, 5, 6, 26, 50, 113 and Annex III | Read. The pages state they show the EUR-Lex consolidated version as at 27 July 2026 and mark the Digital Omnibus changes |
+| Same site: Article 25 and the timeline page | Not read (rate limited). Article 25 is not relied on |
+| European Commission AI Act policy page, last updated 27 November 2026 | Read: the application timeline |
+| Council press release of 7 May 2026 | Found by search; not read in full |
+
+The pages were read by a fetch agent that returned short quotes and summaries, so the wording in `docs/05` is quoted only where it shows quotation marks. The check of the legal text is therefore weaker than the number check, and `docs/05` says so.
+
+## What the checks caught on the way
+
+| # | What failed | Cause | Fix |
+|---|---|---|---|
+| 1 | Number check: a spend total was not in its source | Stage 11 published a new total while this stage was being written | Read the new file; the registry and documents now cite the published figures |
+| 2 | Number check: four lines cited an entry without any of its numbers | My writing: a citation with no figure beside it | Added the figure to each line |
+| 3 | Number check: the regulation number of the EU AI Act read as a fraction | A pattern that was too broad | Added to the short allowed list, with a test |
+| 4 | One test: compared a dictionary that also holds a reason | My test | Compares the three figures only |
+| 5 | Markdown lint: bold lines used as headings; two headings ending in a full stop | My writing | Real headings; rephrased |
+| 6 | Link check: the README linked to this file before it existed | Order of writing | This file |
+| 7 | Number check: Stage 12's spend line was not in its source | Stage 12 published a correction and a mechanics test during the second session | Read the new handoff; two registry entries added; the wording about what the gate's misses mean was corrected in six documents |
+| 8 | One new test asserted the wrong rank on a tie | My test | Worked the tie through by hand and fixed the expectation |
+
+## Not run
+
+| Check | Why | What stands in for it |
+|---|---|---|
+| GitHub Actions CI | Blocked by billing on private repositories | Rows 1 to 9, locally. The workflow file has never executed |
+| lychee | Not installed; Docker avoided while another stage used the laptop | Row 6. lychee is configured for CI |
+| gitleaks | Not installed; same reason | No secret is used by this repository; `.gitignore` excludes `.env` files. The CI job has never run |
+| Source check in CI | The earlier stages are not in this repository | CI will run `--registry-only`, which prints that sources were NOT RUN. Row 7 is the only source check |
+
+## Source files as pinned
+
+`data/source-pins.json` holds the hash of each of the cited source files and its repository's commit at the time of row 7. Three source files changed during the session (Stage 10's handoff, Stage 11's decisions and spend); they were re-read and re-pinned after the change.

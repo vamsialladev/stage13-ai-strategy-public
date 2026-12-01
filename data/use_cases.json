@@ -1,0 +1,20 @@
+{
+  "about": "Use-case candidates for the simulated hotel group. Scores are the author's judgment on a 1 to 5 scale, not measurements. value: 5 is most valuable. feasibility: 5 is easiest. risk: 5 is most dangerous. priority = value x feasibility x (6 - risk), at most 125. tools/portfolio_score.py ranks them.",
+  "use_cases": [
+    {"id": "U01", "name": "Loyalty support drafts, supervisor approves every adjustment", "value": 4, "feasibility": 5, "risk": 2, "sourcing": "Build", "verdict": "Run", "state": "Built and measured (Stage 9)"},
+    {"id": "U02", "name": "Prompt caching on every agent loop", "value": 2, "feasibility": 5, "risk": 1, "sourcing": "Build (a provider feature we switch on)", "verdict": "Run", "state": "Measured (Stage 9, Milestone 13)"},
+    {"id": "U03", "name": "Templates first for routine loyalty cases, model for the rest", "value": 4, "feasibility": 4, "risk": 2, "sourcing": "Build", "verdict": "Pilot", "state": "Passed its three-run sealed comparison, with one gap to fix (Stage 11)"},
+    {"id": "U04", "name": "One AI gateway: keys, quotas, failover, cost per team", "value": 4, "feasibility": 4, "risk": 2, "sourcing": "Buy the data plane, build the policy", "verdict": "Build next", "state": "Built against mock providers (Stage 12)"},
+    {"id": "U05", "name": "Model-change gate: evaluation, shadow, canary, automatic rollback", "value": 5, "feasibility": 4, "risk": 1, "sourcing": "Build", "verdict": "Run", "state": "Gate ran once on real models; shadow, canary and rollback run once on real traffic as a mechanics test (Stage 12)"},
+    {"id": "U06", "name": "Knowledge assistant for staff, with citations", "value": 3, "feasibility": 5, "risk": 1, "sourcing": "Build", "verdict": "Run", "state": "Built and measured (Stages 1 and 4)"},
+    {"id": "U07", "name": "Guest request email drafts, staff approve before sending", "value": 4, "feasibility": 4, "risk": 2, "sourcing": "Build", "verdict": "Run", "state": "Built and measured (Stages 2 and 4)"},
+    {"id": "U08", "name": "Shared evaluation harness and release gates", "value": 4, "feasibility": 5, "risk": 1, "sourcing": "Build", "verdict": "Run", "state": "Built (Stage 3)"},
+    {"id": "U09", "name": "Points-posting incident investigator, read-only, recovery approved by a second person", "value": 4, "feasibility": 3, "risk": 3, "sourcing": "Build", "verdict": "Pilot", "state": "Built on mock providers; no real model has run (Stage 10)"},
+    {"id": "U10", "name": "Answer cache for public policy questions, in front of the knowledge assistant", "value": 2, "feasibility": 3, "risk": 2, "sourcing": "Build, inside the gateway", "verdict": "Later", "state": "Idea with one supporting count (Stage 9 backlog)"},
+    {"id": "U11", "name": "Self-hosted open-weight model for loyalty drafts", "value": 1, "feasibility": 2, "risk": 4, "sourcing": "Build", "verdict": "Stop", "state": "Measured and failed the bar on two GPUs (Stage 11)"},
+    {"id": "U12", "name": "Guest-facing chat with no staff member in the loop", "value": 4, "feasibility": 2, "risk": 4, "sourcing": "Partner", "verdict": "Not this year", "state": "Not built"},
+    {"id": "U13", "name": "Points adjustments or refunds with no human approval", "value": 3, "feasibility": 3, "risk": 5, "sourcing": "None", "verdict": "Won't do", "state": "Ruled out by policy"},
+    {"id": "U14", "name": "AI screening of job applicants", "value": 2, "feasibility": 3, "risk": 5, "sourcing": "None", "verdict": "Won't do", "state": "Ruled out by policy"},
+    {"id": "U15", "name": "Room pricing and revenue management model", "value": 5, "feasibility": 2, "risk": 3, "sourcing": "Buy from a specialist vendor", "verdict": "Buy, not build", "state": "Not built; outside the AI team's build list"}
+  ]
+}

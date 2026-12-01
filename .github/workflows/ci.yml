@@ -1,0 +1,88 @@
+# Stage 13 CI. Runs on every pull request and on pushes to main. No secrets, no paid calls, no model API.
+# The earlier stages' source files are not in this repository, so the number check runs with --registry-only and
+# says so. Simulated engagement, synthetic data.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
+jobs:
+  checks:
+    name: Lint, tests, numbers, links
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt pip-audit==2.10.1
+      - run: python -m ruff check .
+      - run: python -m ruff format --check .
+      - name: Tests (full output kept)
+        run: python -m pytest -rA -p no:cacheprovider 2>&1 | tee pytest-output.txt
+      - run: python tools/cost_model.py --check
+      - run: python tools/portfolio_score.py --check
+      - run: python tools/check_links.py
+      # Checks every document against the registry, and every citation against the publishing condition
+      # (no sealed or held-out source, no sealed content). Prints that the source files were NOT RUN.
+      - run: python tools/verify_numbers.py --registry-only
+      - run: python -m pip_audit -r requirements-dev.txt
+      - name: Keep the full test output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pytest-output
+          path: pytest-output.txt
+
+  markdown:
+    name: Markdown lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # Node is preinstalled on GitHub's Ubuntu runners.
+      - run: npx --yes markdownlint-cli2@0.24.2 "**/*.md" "#node_modules"
+
+  links:
+    name: Links (lychee)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Local links (must pass)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress "./**/*.md"
+          fail: true
+      - name: External links (warning only; other people's sites go down)
+        uses: lycheeverse/lychee-action@v2
+        continue-on-error: true
+        with:
+          args: --config lychee.toml --no-progress "./**/*.md"
+          fail: false
+
+  secrets:
+    name: Secret scan of the full history
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # As Stage 9 and Stage 11 run it: every commit, values redacted in the output.
+      - name: gitleaks over the whole history
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner --verbose

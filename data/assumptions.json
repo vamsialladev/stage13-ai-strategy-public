@@ -1,0 +1,75 @@
+{
+  "about": "Assumptions for tools/cost_model.py. The organisation, its people and its budgets are simulated. None of these is a measurement. Each has a reason, so a reader can replace it with their own number.",
+  "properties": [2, 20, 100],
+  "scaling_rule": "Volumes grow in a straight line with the number of properties. Stage 9 and Stage 11 use the same rule (320, 3,200 and 16,000 loyalty cases a month).",
+  "volume_per_property_per_month": {
+    "loyalty_cases": {
+      "low": 80, "base": 160, "high": 480,
+      "why": "Base is Stage 9's assumption (about 320 a month across two properties, citation C14). Low is half. High is Stage 9's three-times peak held all year."
+    },
+    "knowledge_questions": {
+      "low": 500, "base": 1500, "high": 4500,
+      "why": "No stored measurement exists. Base is about 50 staff questions a day per property. Low and high are a third and three times that."
+    },
+    "guest_emails": {
+      "low": 300, "base": 900, "high": 2700,
+      "why": "No stored measurement exists. Base is about 30 guest emails a day per property. Low and high are a third and three times that."
+    }
+  },
+  "overhead_multiplier": {
+    "value": 2.0,
+    "why": "Shadow traffic doubles model cost while it runs (Stage 12, ADR 0008), and retries and experiments add more. Doubling the whole year is deliberately high."
+  },
+  "evaluation_runs": {
+    "model_change_gate_runs_per_year": 8,
+    "regression_runs_per_use_case_per_month": 4,
+    "use_cases_with_regression_runs": 3,
+    "why": "Two model-change gate runs a quarter and a weekly regression run for each of the three live use cases. Run costs are measured (citations C17 and C55)."
+  },
+  "people": {
+    "loaded_cost_per_fte_year": {
+      "low": 180000, "base": 220000, "high": 280000,
+      "why": "A simulated fully-loaded US cost for a senior engineer: salary x about 1.3. Set by the owner on 2026-11-29 as labelled assumptions. Replace it with the organisation's own figure."
+    },
+    "loading_factor": {
+      "value": 1.3,
+      "why": "Fully-loaded cost = salary x about 1.3 (benefits, payroll taxes, equipment). A common rule of thumb, not a measurement."
+    },
+    "fte_years_sensitivity": {
+      "2": {"low": 3.5, "base": 4.5, "high": 6.0},
+      "20": {"low": 6.0, "base": 8.0, "high": 12.0},
+      "100": {"low": 10.0, "base": 14.0, "high": 22.0},
+      "why": "Head counts are assumptions the owner chose to keep, labelled (2026-11-30). Low is a leaner team (hiring slips, or the hub stays small). High is roughly half as many people again (an embedded engineer per business unit and a full on-call rota). Base equals fte_years_in_year_one."
+    },
+    "fte_years_in_year_one": {
+      "2": 4.5, "20": 8.0, "100": 14.0,
+      "why": "At 2 properties the team grows 3, 4, 5, 6 people over four quarters (docs/08). The hub grows slowly with scale; embedded engineers grow with business units, not properties."
+    }
+  },
+  "tooling_per_month": {
+    "low": 500, "base": 1500, "high": 4000,
+    "why": "A simulated allowance for a managed gateway, tracing and evaluation storage. No vendor has been priced."
+  },
+  "guardrail_multiple": {
+    "value": 3,
+    "why": "A unit-cost ceiling of three times the measured cost leaves room for longer prompts and a retry, and still catches a runaway loop or a silent price change."
+  },
+  "pricier_model_multiple": {
+    "value": 10,
+    "why": "A stress test: what if every use case moved to a model ten times the price."
+  },
+  "gateway_build_vs_buy": {
+    "years": 3,
+    "build": {
+      "engineer_months_to_harden": 6,
+      "fte_to_run": 0.5,
+      "subscription_per_month": 0
+    },
+    "adopt": {
+      "engineer_months_to_integrate": 1.5,
+      "fte_to_run": 0.15,
+      "subscription_per_month": 500
+    },
+    "why": "Stage 12's gateway is one process with in-memory state and no streaming or tool use. Hardening it is real work; adopting a proven gateway is mostly integration. The policy and the model-change pipeline stay custom either way and are left out of both sides."
+  }
+}
