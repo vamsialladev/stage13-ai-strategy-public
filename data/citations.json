@@ -346,9 +346,9 @@
     {
       "id": "C57", "stage": 12, "kind": "test-evidence",
       "source": "stage12-public-release/README.md",
-      "quotes": ["**90 of 90 planted bugs were caught**, across 17 guards"],
-      "values": ["90 of 90"],
-      "claim": "90 of 90 planted bugs were caught across 17 guards (CI on Stage 12's main, 2026-12-01)."
+      "quotes": ["**110 of 110 planted bugs were caught**, across 19 guards"],
+      "values": ["110 of 110"],
+      "claim": "110 of 110 planted bugs were caught across 19 guards (Stage 12's public README, 2026-12-02)."
     },
     {
       "id": "C58", "stage": 12, "kind": "mock",

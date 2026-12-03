@@ -83,7 +83,7 @@ A throwaway build in the session scratchpad with `python scripts/export_public.p
 | # | Check | Result |
 |---|---|---|
 | 37 | Refresh commit `277985d` pushed to the public repository | Fast-forward `bcfa706..277985d`, no force |
-| 38 | Stage 12 citations against `vamsialladev/stage12-ai-platform-public` (clone at `1f09183`) | 17 entries, not the 14 reported earlier. 7 quotes were found as they stood. 10 entries quoted Stage 12's working notes, which the public copy leaves out; their results were found in the public run notes, ADR 0013 and the stored gate report and re-quoted from there. Stage 12's own correction changed one reading: the planted-label counts are now quoted from its ADR 0013, whose totals differ from the working notes. C57 moved to Stage 12's latest planted-bug proof: 90 of 90 {C57}. The per-1,000 gate costs are not public; the measured spend for the same requests is cited instead. No quote names a case or comes from a sealed path |
+| 38 | Stage 12 citations against `vamsialladev/stage12-ai-platform-public` (clone at `1f09183`) | 17 entries, not the 14 reported earlier. 7 quotes were found as they stood. 10 entries quoted Stage 12's working notes, which the public copy leaves out; their results were found in the public run notes, ADR 0013 and the stored gate report and re-quoted from there. Stage 12's own correction changed one reading: the planted-label counts are now quoted from its ADR 0013, whose totals differ from the working notes. C57 moved to Stage 12's then-latest planted-bug proof; it moved again on 2026-12-02 (row 52). The per-1,000 gate costs are not public; the measured spend for the same requests is cited instead. No quote names a case or comes from a sealed path |
 | 39 | Number check against every source, then `--pin --write-register` | Pass: 57 citations, 88 quotes found, 364 numbers checked; 22 source files pinned |
 | 40 | `scripts\check.ps1` and markdown lint | Pass: 117 tests, none skipped (the source check now runs), coverage 87.27% against a gate of 70% {T}; 0 markdown issues |
 | 41 | CI on pull request 3, run 46760581094 | Green, all four jobs; merged as `b0be63d` |
@@ -91,6 +91,26 @@ A throwaway build in the session scratchpad with `python scripts/export_public.p
 | 43 | Public CI on `de636e1` | Green, all four jobs, gitleaks included |
 | 44 | Site draft (pull request 23, not this repository) | Links now point at the public repositories of stages 9 to 13; `main` merged in; html-validate and site sync pass; site CI green; full-page screenshots at 1280 and 375 pixels posted on the pull request. Still a draft, auto-merge off |
 | 45 | Merged branches, listed before deletion (owner's permission, 2026-12-01) | `feat/stage13-strategy` (pull request 1, merge `dcebd57`), `feat/public-refresh` (pull request 2, `84c1b41`), `feat/stage12-public-citations` (pull request 3, `b0be63d`), and `docs/branch-cleanup-log`, which carries this row, once it is merged. Each is deleted locally and on GitHub only after `git branch --merged` confirms it is in `main` |
+
+## Case study published, 2026-12-02
+
+| # | Check | Result |
+|---|---|---|
+| 46 | Site pull request 23 (owner approved publishing, 2026-12-01) | Indexable; link preview `assets/og-ai-strategy.png` (1200 by 630, the site's fonts; every number on it is on the page); Stage 13 card first on Projects, status Published; sitemap entry; analytics as on the other case studies. Site CI green; merged as `fd02e2a`; GitHub Pages built it |
+| 47 | Live page and card, headless Chromium at 1280 and 375 pixels | Page and preview image answer 200; sitemap lists the page; no robots tag; no console errors or failed requests; no sideways scroll; Projects shows the Stage 13 card first with its image loaded and "Published" in the stage list |
+| 48 | Lighthouse 13.6.0, mobile, live, median of 5 runs | Case study: performance 94, accessibility 100, best practices 100, SEO 100, CLS 0 (a second set of 5 also gave 94). Projects: 95, 100, 100, 100, CLS 0. **The case study misses the site's 95 bar by one point.** Only total blocking time varies (113 to 457 milliseconds); the Stage 11 case study measured 96 in the same session with more main-thread work, so the gap is run-to-run variance on the laptop, not a page change. Reported as measured, not tuned |
+| 49 | Review branch on the site repository, listed before deletion | `review/stage13-screenshots` (commit `15a397d`, two screenshots for the owner's review, never merged). Owner said delete it after publishing, 2026-12-01. The pull request comment that showed its images will no longer display them |
+
+## Polish, 2026-12-03 (UTC)
+
+| # | Check | Result |
+|---|---|---|
+| 50 | CI on pull request 5 | The first runs never started (a GitHub Actions outage: "workflow file issue", no jobs). Closed and reopened the pull request; run 47004469093 green, all four jobs; merged as `7b0849d` |
+| 51 | `review/stage13-screenshots` on the site repository | Deleted on GitHub after row 49 listed it, at the listed commit `15a397d` |
+| 52 | The new pre-push hook, first real run | It refused: the tests failed on the source check, and nothing after them ran. Cause: Stage 12's README now reads "110 of 110 planted bugs were caught, across 19 guards" {C57}. C57 re-quoted, documents 05 and 10 updated, `--pin --write-register` re-run. ADR 0013's status line still says steps 1 and 2 are built against mocks and no real-model run has used a guardrail, so C67 stands |
+| 53 | `scripts\check.ps1` stops at the first failure | Each step exits at once on failure, and markdown lint (the CI version) is now a step: pull request 5 had passed locally and failed CI on markdown. The hook in `.githooks/pre-push` runs it before every push. Tested for real: a fake `python` fails one chosen step and the test confirms that no later step ran |
+| 54 | Board briefing video, 1:58, AI-narrated | Recorded with Playwright from the local preview of the case study through the video-kit pipeline (Kokoro voice); the kit's modules were only read, and its work folder pointed at a scratch folder. Every step's frame checked: each marked table row sits clear of the captions. Loudness -16.5 LUFS, peak -1.2 dBFS. One line re-recorded: the first take said "an eighth of the cost" where {C63} says "about an eighth", with 43% more input tokens. Script and sources in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md); the master stays out of git |
+| 55 | Number check against every source, then `--pin --write-register` | Pass, 20 documents. Stage 10's handoff changed again on 2026-12-02 (another session's work); every quote from it was still found |
 
 ### EU AI Act: what was read (2026-11-30)
 

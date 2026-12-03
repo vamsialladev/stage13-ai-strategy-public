@@ -2,6 +2,19 @@
 
 Simulated engagement for a fictional hotel group; synthetic data. Format: Keep a Changelog; versions follow semantic versioning.
 
+## [1.5.0] - 2026-12-03
+
+### Changed
+
+- `scripts/check.ps1` stops at the first failing check and exits non-zero; nothing after it runs. Markdown lint, at the version CI uses, is now one of its steps.
+- C57 follows Stage 12's public README: 110 of 110 planted bugs caught across 19 guards. Documents 05 and 10 updated; sources re-pinned.
+
+### Added
+
+- A pre-push hook, `.githooks/pre-push`, that runs the full check and refuses the push if it fails. Enable it with `git config core.hooksPath .githooks`.
+- Tests that run the check script under PowerShell with a fake `python` and confirm it stops at the failing step.
+- `docs/VIDEO_SCRIPT.md`: the two-minute AI-narrated board briefing on the case study, with its shot list, exact narration and the source of every spoken number. The README links it from the video slot.
+
 ## [1.4.0] - 2026-12-01
 
 ### Changed

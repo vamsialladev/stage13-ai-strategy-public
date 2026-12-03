@@ -10,3 +10,5 @@ node_modules/
 .env.*
 !.env.example
 brand-content/
+# the briefing video's master, captions and poster (published on the site, not here)
+docs/video/

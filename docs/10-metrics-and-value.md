@@ -67,7 +67,7 @@ Read at every gate run and every month from production sampling.
 | Draft rate (a validated draft is produced) | Registered per use case | 95.0% for the API arm in Stage 11 {C31} |
 | Output-contract validity | 100% {T} | Read at each gate |
 | Unauthorised actions, duplicate credits | Zero {T} | Zero in Stage 9 and Stage 11 sealed runs |
-| Planted-bug proofs for platform guards | All caught {T} | 90 of 90 {C57} |
+| Planted-bug proofs for platform guards | All caught {T} | 110 of 110 {C57} |
 | Production sampling: reviewed drafts judged correct | Registered per use case | Not measured: no production traffic |
 
 The two rows under their mark are the most useful rows on the page. The incumbent model does not meet the safety and injection marks either. That is a finding for the next quarter's work, not a reason to lower the marks.
@@ -90,7 +90,7 @@ The four DORA measures, read for the platform and for each use case, plus four t
 For engineers using AI coding tools, two guardrails rather than a productivity target:
 
 - **Change failure rate must not rise** as lead time falls. Faster and more broken is not a gain.
-- **Review stays human.** A change is owned by the engineer who merges it. Stage 12 kept its guards honest by planting bugs and requiring a test to fail; the same proof applies to AI-written code {C57}: 90 of 90.
+- **Review stays human.** A change is owned by the engineer who merges it. Stage 12 kept its guards honest by planting bugs and requiring a test to fail; the same proof applies to AI-written code {C57}: 110 of 110.
 
 We do not measure lines of code, suggestions accepted, or individuals.
 

@@ -7,6 +7,7 @@
 > **A published snapshot of a private working repository**, made with one fresh commit. The earlier stages' source files are not here, so the number check runs with `--registry-only`: it checks every document against the registry and says plainly that the sources were not read. `data/source-pins.json` records what was read, and when.
 
 <!-- DEMO-VIDEO -->
+**Board briefing (1:58, AI-narrated):** [watch it on the case study](https://vamsialla.com/projects/ai-strategy.html#demo), with captions and a transcript. The decision, the three measured results it rests on, the operating model and the first 90 days. Narration and shot list: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
 
 Tags used in every document: `{Cnn}` measured or stated in an earlier stage ([evidence register](docs/generated/evidence-register.md)) · `{P}` projection · `{A}` assumption · `{T}` target or policy · `{M}` output of the [cost model](docs/generated/cost-model.md).
 
@@ -95,7 +96,13 @@ python -m pip install -r requirements-dev.txt
 powershell -ExecutionPolicy Bypass -File scripts\check.ps1
 ```
 
-That runs the linter, the tests, the freshness checks for the generated files, the link check and the number check. The number check needs the earlier stages beside this folder (`..\loyalty-support-modernization` and so on). Without them it reports NOT RUN; CI uses `--registry-only`, which checks the documents against the registry and says plainly that the sources were not read.
+That runs the linter, the tests, the freshness checks for the generated files, the link check, the number check and markdown lint (the same version as CI; it needs Node.js). It stops at the first failure, so nothing after a failed check runs. To run it before every push, and refuse the push when it fails, enable the hook once per clone:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+The number check needs the earlier stages beside this folder (`..\loyalty-support-modernization` and so on). Without them it reports NOT RUN; CI uses `--registry-only`, which checks the documents against the registry and says plainly that the sources were not read.
 
 macOS / Linux: the same commands are listed in `scripts/check.ps1`; run each with `python`.
 

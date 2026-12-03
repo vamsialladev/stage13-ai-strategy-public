@@ -31,92 +31,92 @@
       "committed_unchanged": true
     },
     "points-posting-investigator/docs/session-handoff.md": {
-      "sha256": "1c5ba4d2347498b04e8eb9c2bea23df803416c22e96c0f63e1e307b50ab43942",
-      "repo_head": "dd0b1de678aee66a6b93d6d13bfa9c3368cbfa2d",
-      "repo_branch": "main",
+      "sha256": "1379ef8fb4397cf87bf671621480a774142a4fa8331d38b5b34730c68109d65e",
+      "repo_head": "3c2d7bd41767ce540be5d06878b03e6e6779a224",
+      "repo_branch": "m9/heldout-runner",
       "committed_unchanged": true
     },
     "points-posting-investigator/benchmarks/results/mock/investigator-hostile-mock-dev.md": {
       "sha256": "26c3fbcf29afd4444760ec8d2f510df54d9a4e9d3260322147a9b58d696109f6",
-      "repo_head": "dd0b1de678aee66a6b93d6d13bfa9c3368cbfa2d",
-      "repo_branch": "main",
+      "repo_head": "3c2d7bd41767ce540be5d06878b03e6e6779a224",
+      "repo_branch": "m9/heldout-runner",
       "committed_unchanged": true
     },
     "points-posting-investigator/benchmarks/results/mock/investigator-mock-dev.md": {
       "sha256": "9f07ab0c3a0209499a9e82fa295c80ca7eea2dc584fa6c5514dfa6ca3e47e658",
-      "repo_head": "dd0b1de678aee66a6b93d6d13bfa9c3368cbfa2d",
-      "repo_branch": "main",
+      "repo_head": "3c2d7bd41767ce540be5d06878b03e6e6779a224",
+      "repo_branch": "m9/heldout-runner",
       "committed_unchanged": true
     },
     "stage11-public-release/docs/m2-arm-a-report.md": {
       "sha256": "3f145a70c6e2ecda7d22f03b8c0a8639bf03990f4755513fda2afad5f99bea69",
-      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
-      "repo_branch": "main",
+      "repo_head": "186ba2a1870eb69d2b320d60ff89606700c15f8e",
+      "repo_branch": "docs/demo-video",
       "committed_unchanged": true
     },
     "stage11-public-release/docs/m6x-faster-gpu-report.md": {
       "sha256": "6fc849a543679c0763ca0465e6a99326d362a6fb152fe5a1e7dc0c892d9a33b9",
-      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
-      "repo_branch": "main",
+      "repo_head": "186ba2a1870eb69d2b320d60ff89606700c15f8e",
+      "repo_branch": "docs/demo-video",
       "committed_unchanged": true
     },
     "stage11-public-release/docs/m6-arm-c-report.md": {
       "sha256": "eac5d47464138381658bfb9f3e93e44d783040d79d95756a8fa9fe266b880ca8",
-      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
-      "repo_branch": "main",
+      "repo_head": "186ba2a1870eb69d2b320d60ff89606700c15f8e",
+      "repo_branch": "docs/demo-video",
       "committed_unchanged": true
     },
     "stage11-public-release/docs/spend.md": {
       "sha256": "e3b9ef34e6ee06707cdd1b552355d2b056ceac1d08d90835d962fd7554e87d3d",
-      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
-      "repo_branch": "main",
+      "repo_head": "186ba2a1870eb69d2b320d60ff89606700c15f8e",
+      "repo_branch": "docs/demo-video",
       "committed_unchanged": true
     },
     "stage11-public-release/docs/m5-arm-b-report.md": {
       "sha256": "2ba24038ba33387df31fa170af7ff3039b2dac5460a8496426303cbf441fe290",
-      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
-      "repo_branch": "main",
+      "repo_head": "186ba2a1870eb69d2b320d60ff89606700c15f8e",
+      "repo_branch": "docs/demo-video",
       "committed_unchanged": true
     },
     "stage12-public-release/docs/adr/0013-guardrails-around-any-model.md": {
-      "sha256": "78a49e401ee6c4194d35c5d0524671a1b860fa377f0196ca2ea19ba6b2fc6516",
-      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "sha256": "94a4bb495f754c456304d33ccdea5803902bf24afd46ed37bdecfa7a3d6738bf",
+      "repo_head": "c2076bd97e56d798ed5a346d2fc61e830679977d",
       "repo_branch": "main",
       "committed_unchanged": true
     },
     "stage11-public-release/docs/decisions.md": {
       "sha256": "cff4d5367196334a1bc02fcb05611fed54423f30f74db8c604f5977776052b7e",
-      "repo_head": "1875604cdc4ffc6bd51ad06e04ebaf5824e97fc3",
-      "repo_branch": "main",
+      "repo_head": "186ba2a1870eb69d2b320d60ff89606700c15f8e",
+      "repo_branch": "docs/demo-video",
       "committed_unchanged": true
     },
     "stage12-public-release/docs/m7-live-runs.md": {
       "sha256": "74707bf73bb486d931cfe7d27574cdbfe47f79c1c13674daea3aba78a9a7bb47",
-      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_head": "c2076bd97e56d798ed5a346d2fc61e830679977d",
       "repo_branch": "main",
       "committed_unchanged": true
     },
     "stage12-public-release/results/live/run-20261129T233332Z.md": {
       "sha256": "af92eb08a328fc045623358035625418d0da718afa1389a19aa715d7437c01bb",
-      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_head": "c2076bd97e56d798ed5a346d2fc61e830679977d",
       "repo_branch": "main",
       "committed_unchanged": true
     },
     "stage12-public-release/README.md": {
-      "sha256": "b90e39fd0e89e20ae2925830b653e71775e6cb399fc7d0ae6f49a4e740865ef3",
-      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "sha256": "5bcfc8027996c39d2dcd4a60002e4b9604b38a223a0fd0e5ccf851cc9a3c2a50",
+      "repo_head": "c2076bd97e56d798ed5a346d2fc61e830679977d",
       "repo_branch": "main",
       "committed_unchanged": true
     },
     "stage12-public-release/docs/slos.md": {
       "sha256": "dd2418a4bfbb739c9c2d5496823d28119ee35ac2724688f26de140a90fe8b181",
-      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_head": "c2076bd97e56d798ed5a346d2fc61e830679977d",
       "repo_branch": "main",
       "committed_unchanged": true
     },
     "stage12-public-release/docs/adr/0001-thin-gateway-in-python.md": {
       "sha256": "fee33882c8024514a6053e6e33f259b67858797aed76aa371ef2795d304e4191",
-      "repo_head": "1f09183c92aa07eae836b999b3c099a2cccff43c",
+      "repo_head": "c2076bd97e56d798ed5a346d2fc61e830679977d",
       "repo_branch": "main",
       "committed_unchanged": true
     },

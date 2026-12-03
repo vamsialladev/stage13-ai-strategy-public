@@ -64,7 +64,7 @@ Subcategory wording is paraphrased; check the published framework before quoting
 | MAP | Risks of third-party technology are mapped | Provider outage, retirement and price change in the register (R04, R06, R07) | Planned |
 | MEASURE | The system is valid and reliable | Pre-registered evaluation gate; sealed held-out split | Built; one real gate run and one mechanics test {C55}: $0.576170 of real-model spend in total |
 | MEASURE | Safety is evaluated | Safety and injection sets with marks of 100% {T} | Built; first real run rejected the candidate |
-| MEASURE | Security and resilience are evaluated | Planted-bug proofs: 90 of 90 caught {C57} | Built in Stage 12 |
+| MEASURE | Security and resilience are evaluated | Planted-bug proofs: 110 of 110 caught {C57} | Built in Stage 12 |
 | MEASURE | Privacy risk is examined | Redaction before logging; tenant-scoped caches; no content in traces | Built in earlier stages |
 | MANAGE | Risks are prioritised and treated | Risk register with owners; kill criteria per use case | Planned |
 | MANAGE | A system can be disengaged | Kill switch per use case; automatic rollback; budget stops | Kill switches live in Stages 1 and 2. Automatic rollback built on mocks and run once on real traffic as a mechanics test: 20 of 513 requests reached the candidate before it rolled back {C66} |
