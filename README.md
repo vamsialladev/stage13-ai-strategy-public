@@ -2,7 +2,7 @@
 
 **A one-year AI strategy for a hotel group, written for its executives, in which every number is checked against the measured result it came from.**
 
-> **Simulated.** Stage 13 of an independent portfolio simulation for a fictional hotel group (Beach Resort, Mountain Lodge). The organisation, its people and its budgets are simulated, and all data is synthetic. No real customers, users or savings. Documents and small tools only; nothing in this stage calls a model.
+> **Simulated.** Stage 13 of an independent portfolio simulation for a fictional hotel group (Beach Resort, Mountain Lodge). The organisation, its people and its budgets are simulated, and all data is synthetic. No real customers, users or savings. Documents, small tools and a read-only explorer app; nothing in this stage calls a model.
 >
 > **A published snapshot of a private working repository**, made with one fresh commit. The earlier stages' source files are not here, so the number check runs with `--registry-only`: it checks every document against the registry and says plainly that the sources were not read. `data/source-pins.json` records what was read, and when.
 
@@ -40,8 +40,21 @@ A hotel group that has proved several AI use cases on synthetic data faces leade
 | 10 | [Metrics and value realisation](docs/10-metrics-and-value.md) | Report value only when a pilot has measured it |
 | 11 | [First 90 days as Head of AI](docs/11-first-90-days.md) | Listen and stop; put the controls in; one real pilot |
 | 12 | [Board pack](docs/12-board-pack.md) | One page, ten slides, ten hard questions |
-| 13 | [Decision log](docs/13-decision-log.md) | Ten strategy ADRs with alternatives and trade-offs |
+| 13 | [Decision log](docs/13-decision-log.md) | Ten strategy ADRs with alternatives and trade-offs, and one for the explorer app |
 | 14 | [Case-study page draft](docs/14-case-study-draft.md) | Draft for the site; not published |
+
+### AI Strategy Explorer (the app)
+
+`streamlit_app.py` puts the strategy in four tabs. It reads the same files the documents are checked against, so it has no numbers of its own. No model calls, no keys, no sign-in, no analytics.
+
+| Tab | What a visitor can do | Where its figures come from |
+|---|---|---|
+| Portfolio | Change the weights on value, feasibility and risk and watch the ranking move; read each candidate's build, buy or partner answer, owner, success metrics and kill criteria | `data/use_cases.json`, `tools/portfolio_score.py`, the tables in [02](docs/02-use-case-portfolio.md) |
+| Budget | Pick 2, 20 or 100 properties and a lean, base or large team; see the year-one budget, unit economics and the sensitivity range, each labelled a projection | `tools/cost_model.py` and `data/assumptions.json` |
+| Roadmap and operating model | Step through the four quarters; pick a role to see the hub-and-spoke diagram and its RACI duties | The tables in [03](docs/03-roadmap.md) and [04](docs/04-operating-model.md) |
+| Evidence | Search and filter the citation registry; each entry links to its source file in a public repository, at the commit that was checked | `data/citations.json`, `data/source-pins.json` |
+
+`python -m explorer.audit` compares what the app shows with the stored cost model, the stored ranking and the registry. The tests render every tab, walk every choice, and check that every number on every page is written in the documents or data, or computed from them by the published code. Planted bugs in `tests/test_planted_bugs.py` prove each check can fail.
 
 Generated, never edited by hand: [evidence register](docs/generated/evidence-register.md) · [cost model output](docs/generated/cost-model.md) · [use-case ranking](docs/generated/portfolio-scores.md). How it works: [architecture](docs/ARCHITECTURE.md). State of the work: [verification log](docs/verification-log.md) · [public snapshot plan](docs/public-snapshot-plan.md).
 
@@ -106,13 +119,24 @@ The number check needs the earlier stages beside this folder (`..\loyalty-suppor
 
 macOS / Linux: the same commands are listed in `scripts/check.ps1`; run each with `python`.
 
+To open the explorer app on your machine (it opens in your browser on port 8501), then to run its audit:
+
+```powershell
+python -m streamlit run streamlit_app.py
+```
+
+```powershell
+python -m explorer.audit
+```
+
 ## Limitations and roadmap
 
 - Every cited result was measured on synthetic cases written by the person who built the systems.
 - The organisation, the roles, the head counts and the people costs are simulated. Scores in the portfolio are judgment.
 - The legal classifications are a first reading, not advice. No control has been audited.
 - The source files live in other repositories, some private. The pins in `data/source-pins.json` record each file's hash and commit; a reader without those folders cannot re-run the source check.
-- GitHub Actions was blocked by billing when this was written, so CI has not run. Local results are in the [verification log](docs/verification-log.md).
+- GitHub Actions was blocked by billing when the documents were first written; CI has run on every push and pull request since 2026-12-01. Local results are in the [verification log](docs/verification-log.md).
+- The explorer shows only what the documents hold. Weights let a visitor test the ranking's sensitivity; they do not change a verdict, which a person wrote.
 - Next: a pilot on real cases with a baseline taken first ([03](docs/03-roadmap.md)).
 
 ## Skills demonstrated
@@ -125,6 +149,7 @@ macOS / Linux: the same commands are listed in `scripts/check.ps1`; run each wit
 | Budgeting from unit economics | [06](docs/06-budget-and-finops.md), `tools/cost_model.py` |
 | Writing for executives and a board | [12](docs/12-board-pack.md) |
 | Keeping claims honest with tooling | `tools/verify_numbers.py`, [evidence register](docs/generated/evidence-register.md) |
+| Turning documents into a tool a client can explore | `streamlit_app.py`, `explorer/`, `tests/test_planted_bugs.py` |
 
 ## Author
 

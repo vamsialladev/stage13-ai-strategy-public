@@ -1,6 +1,6 @@
 [project]
 name = "stage13-ai-strategy"
-version = "1.0.0"
+version = "1.6.0"
 description = "AI strategy and operating model for a simulated hotel group: documents and the tools that check their numbers."
 requires-python = ">=3.12"
 license = { text = "MIT" }
@@ -19,8 +19,8 @@ ignore = ["S603", "S607"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tools"]
-addopts = "-ra --cov=tools --cov-report=term-missing --cov-fail-under=70"
+pythonpath = ["tools", "."]
+addopts = "-ra --cov=tools --cov=explorer --cov-report=term-missing --cov-fail-under=70"
 
 [tool.coverage.run]
 branch = true

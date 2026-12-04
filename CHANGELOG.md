@@ -2,6 +2,22 @@
 
 Simulated engagement for a fictional hotel group; synthetic data. Format: Keep a Changelog; versions follow semantic versioning.
 
+## [1.6.0] - 2026-12-04
+
+### Added
+
+- The AI Strategy Explorer, `streamlit_app.py`: a read-only Streamlit app in four tabs (portfolio with weight sliders, budget with properties and team size, roadmap and operating model, evidence). No model calls, no keys, no analytics. It reads the data files, the tables in documents 02 to 04 and the published tools; it types no figure.
+- `explorer/`: one module per tab, a shared reader for JSON and Markdown tables, and `explorer/audit.py` (`python -m explorer.audit`), which compares the app's output with the stored cost model, the stored ranking and the registry, and checks the ordering rule at three probe weightings.
+- Tests: unit tests per module; every tab rendered with `AppTest`; every choice walked; a number trace over every page; a slot check for budget figures; an AST check that the app code holds no figures; 16 planted bugs, each caught (11 by the audit, 5 by the app checks).
+- `requirements.txt` (Streamlit), `.streamlit/config.toml` (site colours, usage statistics off). `requirements-dev.txt` installs both.
+- ADR-S13-11, the app's architecture section, and its threat-model rows.
+
+### Changed
+
+- The README no longer says CI has not run; it has run since 2026-12-01.
+- The explorer audit is a step in CI, in `scripts/check.ps1` (so the pre-push hook runs it) and in the public refresh's guards.
+- The export's README banner marker follows the new banner wording.
+
 ## [1.5.0] - 2026-12-03
 
 ### Changed

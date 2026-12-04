@@ -36,6 +36,7 @@ jobs:
         run: python -m pytest -rA -p no:cacheprovider 2>&1 | tee pytest-output.txt
       - run: python tools/cost_model.py --check
       - run: python tools/portfolio_score.py --check
+      - run: python -m explorer.audit
       - run: python tools/check_links.py
       # Checks every document against the registry, and every citation against the publishing condition
       # (no sealed or held-out source, no sealed content). Prints that the source files were NOT RUN.

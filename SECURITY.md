@@ -1,6 +1,6 @@
 # Security
 
-> Simulated engagement for a fictional hotel group; synthetic data. This repository holds documents and four small Python tools. It calls no model, holds no secret, needs no environment variable and has no service to deploy.
+> Simulated engagement for a fictional hotel group; synthetic data. This repository holds documents, four small Python tools and a read-only Streamlit app. It calls no model, holds no secret and needs no environment variable.
 
 ## Reporting
 
@@ -17,6 +17,9 @@ Email <vamsialla.dev@gmail.com>. Please do not open a public issue for a securit
 | Mock results read as model results | Medium | Stage 10's numbers say "mock" wherever they appear; the registry records each entry's kind |
 | A tool reads or writes outside the repository | Low | The tools write only under `docs/generated/` and `data/source-pins.json`; the link check refuses a link that leaves the repository; the number check only reads the earlier stages |
 | Network access | Low | Only `tools/check_links.py --external`, which requests the public links found in the documents and nothing else |
+| The explorer app shows a wrong or unlabelled figure | Medium: it is the public face of the numbers | It reads the checked files and types no figure; `python -m explorer.audit` and the tests trace every number and check the simulated and projection labels; planted bugs prove the checks fail |
+| The app leaks something or is abused | Low | Read-only: no model call, no secret, no sign-in, no upload, no write, no analytics (`gatherUsageStats = false`). Visitor input is three sliders, two radio choices, selections and a search box over the registry; search is a substring match, never evaluated. Markdown shown comes from this repository's own files. The host's free tier may sleep; that is the worst availability case |
+| An evidence link points at a private repository | Low | Links are built only from the public repository list in `tools/verify_numbers.py`, pinned to a commit; the audit fails on a private name or a link to `main` |
 | Private details in documents | Low | People and organisations are simulated roles; no real guest, member or employee data |
 
 ## OWASP Top 10 for LLM applications
@@ -25,7 +28,7 @@ This repository contains no LLM application, so no item applies to its own code.
 
 | Item | Where the strategy handles it |
 |---|---|
-| Prompt injection | Injection cases in every model-change gate with a pass mark of all cases; text from outside is data, not instructions (`docs/05`) |
+| Prompt injection | Injection cases in every model-change gate with a pass mark of all cases; text from outside is data, not instructions (`docs/05`). The explorer app has no model, so nothing to inject into |
 | Sensitive information disclosure | Least data, redaction before logging, data contracts (`docs/07`) |
 | Supply chain | Provider selection, pinned model versions, exit plans (`docs/07`) |
 | Data and model poisoning | Sealed evaluation sets; evaluation data provenance (`docs/07`) |
@@ -33,5 +36,5 @@ This repository contains no LLM application, so no item applies to its own code.
 | Excessive agency | The model proposes; code decides; a person approves (`docs/05`, ADR-S13-07) |
 | System prompt leakage | No secret in a prompt; keys held only by the gateway (`docs/04`) |
 | Vector and embedding weaknesses | Tenant-scoped caches; no answer cache where a member's records are read (ADR-S13-05) |
-| Misinformation | Citations, refusal cases, grounding checks in the assistants; human review (`docs/05`) |
+| Misinformation | Citations, refusal cases, grounding checks in the assistants; human review (`docs/05`). The explorer labels every projection and traces every figure it shows |
 | Unbounded consumption | No spend without a cap; quotas and unit-cost ceilings (`docs/06`) |

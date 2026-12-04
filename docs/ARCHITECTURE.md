@@ -1,6 +1,6 @@
 # Architecture
 
-> **Simulated.** Stage 13 of a simulated hotel-group engagement; synthetic data. This repository holds documents and four small standard-library Python tools. It has no service, no model call, no database and no settings. "Architecture" here means how a number gets from an earlier stage's result file into a document, and what stops a wrong one.
+> **Simulated.** Stage 13 of a simulated hotel-group engagement; synthetic data. This repository holds documents, four small standard-library Python tools and a read-only Streamlit app, the AI Strategy Explorer. It has no model call, no database, no secret and no settings. "Architecture" here means how a number gets from an earlier stage's result file into a document, and what stops a wrong one.
 
 ## The system on one page
 
@@ -92,6 +92,46 @@ flowchart LR
 - **Meaning.** The check proves a number matches its source, not that the sentence around it reads the source fairly. That is review work, and it went wrong once here: a gate result was first described as "resisted planted instructions" when the source's own correction says the misses were not planted labels.
 - **Sources it cannot read.** In a public copy the earlier stages are absent, so only `--registry-only` can run. The pins record what was read and when.
 - **Legal text.** The EU AI Act classifications were checked by reading, not by a tool.
+
+## The explorer app
+
+The app reads; it never writes and never types a figure. Each tab calls one module in `explorer/`, and each module reads the repository's own files or calls the published tools.
+
+```mermaid
+flowchart LR
+    subgraph Inputs[Read at start]
+        J[data/*.json]
+        T[docs/02, 03, 04<br/>Markdown tables]
+        TL[tools/cost_model.py<br/>tools/portfolio_score.py<br/>tools/verify_numbers.py]
+    end
+    subgraph Explorer[explorer/]
+        SRC[sources.py<br/>JSON and table reader]
+        PF[portfolio.py]
+        BU[budget.py]
+        PL[plan.py]
+        EV[evidence.py]
+        AU[audit.py]
+    end
+    APP[streamlit_app.py<br/>four tabs]
+    J --> SRC
+    T --> SRC
+    SRC --> PF & PL & EV
+    TL --> PF & BU & EV
+    PF & BU & PL & EV --> APP
+    G[docs/generated/<br/>stored cost model and ranking] --> AU
+    PF & BU & PL & EV --> AU
+```
+
+| Module | Shows | Checked by the audit against |
+|---|---|---|
+| `explorer/portfolio.py` | Ranking at the visitor's weights: priority = value^w × feasibility^w × (6 − risk)^w; at weights of 1 this is the published formula. Owner, sourcing, success metrics and kill criteria from the tables in docs/02 | `portfolio_score.ranked`, the stored ranking, and the ordering rule at three probe weightings that create ties |
+| `explorer/budget.py` | `cost_model.year_one_budget` and `headcount_sensitivity` for the chosen properties and team | Each team total, both range ends, models and evaluation, and every unit cost and its citation, in `docs/generated/cost-model.md` |
+| `explorer/plan.py` | Quarters, milestones, stops, ownership, RACI, the six-step model-change path; a Graphviz diagram drawn in the browser | Four quarters with milestones; eight roles and twelve activities with one accountable role each |
+| `explorer/evidence.py` | Every registry entry, linked to its file in a public repository at the pinned commit | Same entries as the registry; public repository only, never a private name; a 40-character commit, not `main`; the path equals the registry source; `check_publishable` |
+
+Two further checks live in the tests. The number trace reads every text, metric and table cell on every page, across every choice a visitor can make, and fails on any number not written in `docs/` or `data/` and not computed from them by the published code. A slot check compares each budget metric and unit-economics cell with the cost model's figure for that choice, because the trace alone accepts a right number in the wrong place (a per-property figure doubled at two properties equals the total). An AST test fails if `streamlit_app.py` holds a number beyond layout, or a dollar or percent in a string.
+
+Deployment: Streamlit Community Cloud from the public snapshot, main file `streamlit_app.py`, Python 3.12, no secrets. `.streamlit/config.toml` sets the site's colours and turns usage statistics off.
 
 ## Scaling path
 

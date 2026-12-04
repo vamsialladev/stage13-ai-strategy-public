@@ -2,7 +2,7 @@
 
 > **Simulated.** The hotel group, its people and its budgets are simulated, and all data is synthetic. Independent portfolio project, Stage 13. Each record is a proposal to the simulated executive committee; "decided while owner away" marks choices the author made alone while writing this stage. Tags: `{Cnn}` measured or stated in an earlier stage ([evidence register](generated/evidence-register.md)) · `{P}` projection · `{A}` assumption · `{T}` target or policy · `{M}` output of the [cost model](generated/cost-model.md).
 
-Ten decisions shape the strategy. Each record gives the context, the decision, the alternatives, the trade-off accepted, and what would change it.
+Ten decisions shape the strategy; an eleventh records how the explorer app is built. Each record gives the context, the decision, the alternatives, the trade-off accepted, and what would change it.
 
 | ID | Decision | Status |
 |---|---|---|
@@ -185,6 +185,22 @@ Ten decisions shape the strategy. Each record gives the context, the decision, t
 **Trade-off accepted.** Tags in the text, and one paragraph per line so the check can read it.
 
 **What would change it.** Documents moving into a system with its own sourcing. It proved useful at once: Stage 11 published a new total while this stage was being written, and the check failed until the figure was updated.
+
+## ADR-S13-11: The explorer app reads the documents; it holds no numbers of its own
+
+**Context.** An executive asked to explore the strategy, not read fourteen documents. A second copy of the figures inside an app would drift from the checked documents the first time either changed.
+
+**Decision.** The app reads the same files the documents are checked against: the data files, the Markdown tables in docs/02, 03 and 04, and the published cost model and ranker. It is built in this repository and published through the same export and refresh as the documents, so a refresh carries it rather than overwriting it. An audit compares its output with the stored generated tables; tests trace every number on every page; planted bugs prove each check fails when it should. No model call, no key, no analytics.
+
+| Alternative | For | Against |
+|---|---|---|
+| Build the app in the public repository only | Quicker to start | The next refresh from this repository would overwrite or delete it |
+| Copy the figures into the app | Simple code | A second set of numbers with no check |
+| A static page on the portfolio site | No hosting | No sliders or filters without a build step the site does not have |
+
+**Trade-off accepted.** The app breaks if a document's table changes shape, and the tests fail first; Markdown tables are parsed, so a row with the wrong number of cells stops the app rather than showing a wrong value. The number trace accepts any number written somewhere in the sources, so a right number in the wrong place needed its own slot check, found by a planted bug.
+
+**What would change it.** The documents moving to a structured store, which the app would read instead of Markdown.
 
 ## Owner's decisions, 2026-11-30
 

@@ -29,6 +29,7 @@ Invoke-Step 'Format (ruff format --check)' @($python, '-m', 'ruff', 'format', '-
 Invoke-Step 'Tests (pytest, coverage gate 70%)' @($python, '-m', 'pytest')
 Invoke-Step 'Cost model output is current' @($python, 'tools/cost_model.py', '--check')
 Invoke-Step 'Use-case ranking is current' @($python, 'tools/portfolio_score.py', '--check')
+Invoke-Step 'Explorer app shows only what its sources say' @($python, '-m', 'explorer.audit')
 
 $links = @($python, 'tools/check_links.py')
 if ($External) { $links += '--external' }

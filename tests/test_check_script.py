@@ -52,13 +52,13 @@ def test_every_step_runs_when_all_pass(tmp_path):
     result, calls = run_check(tmp_path, fail="")
     assert result.returncode == 0, result.stdout + result.stderr
     assert "ALL CHECKS PASSED" in result.stdout
-    assert len(calls) == 7
+    assert len(calls) == 8
     assert calls[-1] == "tools/verify_numbers.py"
 
 
 @pytest.mark.parametrize(
     ("fail", "steps_run"),
-    [("ruff check", 1), ("-m pytest", 3), ("tools/check_links.py", 6)],
+    [("ruff check", 1), ("-m pytest", 3), ("-m explorer.audit", 6), ("tools/check_links.py", 7)],
 )
 def test_it_stops_at_the_first_failure(tmp_path, fail, steps_run):
     result, calls = run_check(tmp_path, fail=fail)
