@@ -222,12 +222,12 @@ def evidence_tab() -> None:
         [
             {
                 "ID": r["id"],
+                "Source": r["link"],
                 "Stage": r["stage"],
                 "Kind": r["kind"],
                 "Claim": r["claim"],
                 "Numbers": r["numbers"],
                 "Repository": r["repo"],
-                "Source": r["link"],
             }
             for r in shown
         ],

@@ -9,6 +9,8 @@
 <!-- DEMO-VIDEO -->
 **Board briefing (1:58, AI-narrated):** [watch it on the case study](https://vamsialla.com/projects/ai-strategy.html#demo), with captions and a transcript. The decision, the three measured results it rests on, the operating model and the first 90 days. Narration and shot list: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
 
+**Try it live:** [AI Strategy Explorer](https://stage13-ai-strategy.streamlit.app/), read-only, no sign-in. Free hosting: it may take about half a minute to wake.
+
 Tags used in every document: `{Cnn}` measured or stated in an earlier stage ([evidence register](docs/generated/evidence-register.md)) · `{P}` projection · `{A}` assumption · `{T}` target or policy · `{M}` output of the [cost model](docs/generated/cost-model.md).
 
 ## At a glance

@@ -68,6 +68,7 @@ def test_evidence_filters_and_links():
     frame = at.dataframe[-1].value
     assert len(frame) == len(evidence.rows())
     assert all(link.startswith("https://github.com/vamsialladev/") for link in frame["Source"])
+    assert list(frame.columns)[:2] == ["ID", "Source"]  # the link stays on screen at a laptop width
     at.multiselect(key="stages").set_value([12]).run()
     assert set(at.dataframe[-1].value["Stage"]) == {12}
     at.text_input(key="search").input("no such words anywhere xyz").run()

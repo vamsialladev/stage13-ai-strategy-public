@@ -42,7 +42,7 @@ def run_check(tmp_path: Path, fail: str) -> tuple[subprocess.CompletedProcess, l
         capture_output=True,
         text=True,
         env=env,
-        timeout=120,
+        timeout=600,  # 120 s timed out once while the laptop was loaded (verification log row 65); a real run takes seconds
     )
     calls = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
     return result, calls

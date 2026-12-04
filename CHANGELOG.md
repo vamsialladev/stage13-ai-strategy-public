@@ -2,6 +2,19 @@
 
 Simulated engagement for a fictional hotel group; synthetic data. Format: Keep a Changelog; versions follow semantic versioning.
 
+## [1.7.0] - 2026-12-04
+
+### Changed
+
+- `scripts/refresh_public.py --push` publishes through a pull request, because the public `main` is now protected: it pushes the guarded commit to `refresh/<private commit>`, opens a pull request with `gh`, waits for every public check, and on green fast-forwards `main` to the same commit. Red, missing or slow checks leave `main` untouched and the pull request open. Still no force option.
+- The Evidence tab shows the Source link next to the ID, so it is on screen at a laptop width.
+- The README links the live app.
+
+### Added
+
+- `.github/dependabot.yml`: weekly update pull requests for the CI actions and pip. The refresh carries it to the public copy.
+- A test that fails if any published code file names a file the export leaves out. The first refresh with the new flow was stopped in the public clone by exactly that mistake.
+
 ## [1.6.0] - 2026-12-04
 
 ### Added
@@ -17,6 +30,7 @@ Simulated engagement for a fictional hotel group; synthetic data. Format: Keep a
 - The README no longer says CI has not run; it has run since 2026-12-01.
 - The explorer audit is a step in CI, in `scripts/check.ps1` (so the pre-push hook runs it) and in the public refresh's guards.
 - The export's README banner marker follows the new banner wording.
+- Published to the public snapshot at `05682f9` through the refresh's guards and the public repository's protected-branch checks.
 
 ## [1.5.0] - 2026-12-03
 
