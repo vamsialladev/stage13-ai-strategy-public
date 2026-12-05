@@ -2,6 +2,13 @@
 
 Simulated engagement for a fictional hotel group; synthetic data. Format: Keep a Changelog; versions follow semantic versioning.
 
+## [1.7.1] - 2026-12-05
+
+### Changed
+
+- Dependabot groups minor and patch updates into one pull request per ecosystem (pip, GitHub Actions), weekly, with at most 3 open pull requests each. Major updates still come one by one.
+- Dependencies: ruff 0.17.6, pytest 9.2, pytest-cov 7.1 (Dependabot pull requests 12 to 14, merged on green).
+
 ## [1.7.0] - 2026-12-04
 
 ### Changed

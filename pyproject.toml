@@ -1,6 +1,6 @@
 [project]
 name = "stage13-ai-strategy"
-version = "1.7.0"
+version = "1.7.1"
 description = "AI strategy and operating model for a simulated hotel group: documents and the tools that check their numbers."
 requires-python = ">=3.12"
 license = { text = "MIT" }

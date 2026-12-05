@@ -16,3 +16,5 @@ def test_dependabot_updates_actions_and_pip_weekly():
     assert set(ecosystems) == {"github-actions", "pip"}
     for block in ecosystems.values():
         assert 'directory: "/"' in block and 'interval: "weekly"' in block
+        assert "open-pull-requests-limit: 3" in block
+        assert "groups:" in block and 'update-types: ["minor", "patch"]' in block
