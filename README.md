@@ -7,7 +7,7 @@
 > **A published snapshot of a private working repository**, made with one fresh commit. The earlier stages' source files are not here, so the number check runs with `--registry-only`: it checks every document against the registry and says plainly that the sources were not read. `data/source-pins.json` records what was read, and when.
 
 <!-- DEMO-VIDEO -->
-**Board briefing (1:58, AI-narrated):** [watch it on the case study](https://vamsialla.com/projects/ai-strategy.html#demo), with captions and a transcript. The decision, the three measured results it rests on, the operating model and the first 90 days. Narration and shot list: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
+**Board briefing (2:43, narrated by Vamsi Alla):** [watch it on the case study](https://vamsialla.com/projects/ai-strategy.html#demo), with captions and a transcript. The decision, the three measured results it rests on, the operating model and the first 90 days. Narration and shot list: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md). Narrated in my own voice; two sentences were re-recorded and spliced in.
 
 **Try it live:** [AI Strategy Explorer](https://stage13-ai-strategy.streamlit.app/), read-only, no sign-in. Free hosting: it may take about half a minute to wake.
 

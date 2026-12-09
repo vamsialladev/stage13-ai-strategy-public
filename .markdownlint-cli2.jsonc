@@ -1,0 +1,6 @@
+// markdownlint-cli2 options; the rules stay in .markdownlint.json.
+// Lint only files git tracks or could track: git-ignored local folders (voice/, backup/, tools/voice-convert/)
+// never reach CI, so the local check skips them too.
+{
+  "gitignore": true
+}

@@ -1,13 +1,13 @@
-# Video script: the two-minute board briefing
+# Video script: the board briefing
 
 > **Simulated.** The hotel group, its people and its budgets are simulated, and all data is synthetic. Independent portfolio project, Stage 13. Tags as in the other documents: `{Cnn}` measured or stated in an earlier stage ([evidence register](generated/evidence-register.md)) · `{P}` projection · `{M}` output of the [cost model](generated/cost-model.md).
 
 ## The video
 
-- **What it is:** a board briefing, 1:58, AI-narrated. It covers the decision asked of the executive committee, the three measured results it rests on, the operating model, the first 90 days and the year-one budget.
+- **What it is:** a board briefing, 2:43, narrated by me (Vamsi Alla) in my own voice. It covers the decision asked of the executive committee, the three measured results it rests on, the operating model, the first 90 days and the year-one budget.
 - **Where:** on the [case study](https://vamsialla.com/projects/ai-strategy.html#demo), with a captions track and the full narration as a transcript. The site hosts the MP4; this repository keeps only this script.
-- **How it was made:** Playwright scrolled the case study (a local preview of the published version) while a local AI voice (Kokoro `af_heart`) read the narration below. The captions are the narration, timed to the voice. No model was called.
-- **Label:** "AI-narrated" on the title card, in a corner label throughout, in the heading and under the button. My own voice will replace it when I record one.
+- **How it was made:** Playwright scrolled the case study (a local preview of the published version) through the video-kit pipeline. I recorded the narration myself from a read-aloud version of the script, in my own words. The video was then re-cut to my pacing: each scene starts with its narration and holds its last frame for as long as I speak. Two sentences were re-recorded and spliced in ("The decision rests on three measured results." and "My model gate rejected a model that cost about one-eighth as much."), and a 2.1-second hesitation after "Third," was shortened to about half a second. Captions are timed from my own words (faster-whisper, local) and checked against the recording. No paid service and no generated voice were used, and no model was called.
+- **Label:** "Narrated by Vamsi Alla" on the title card and in a corner label throughout. The first version (1:58, 2026-12-03) used a local AI voice (Kokoro) and was labelled "AI-narrated"; this one replaced it on 2026-12-08.
 
 ## Shot list
 
@@ -16,30 +16,30 @@ Times are from the start of the video; a 3-second title card comes first.
 | Time | On screen | Step |
 |---|---|---|
 | 0:03 | Top of the case study: title, dates, lede | intro |
-| 0:14 | Section 04, the decision paragraph outlined | decision |
-| 0:27 | The evidence table, row 1 (fix the tools first) outlined | tools |
-| 0:43 | Row 3 (no model change outside the gate) | gate |
-| 1:05 | Row 5 (stop self-hosting) | selfhost |
-| 1:12 | The operating-model diagram, hub and spokes | opmodel |
-| 1:26 | The first 90 days table | days |
-| 1:38 | The budget table, total row outlined | budget |
-| 1:48 | Limitations, then back to the top | close |
+| 0:16 | Section 04, the decision paragraph outlined | decision |
+| 0:33 | The evidence table, row 1 (fix the tools first) outlined | tools |
+| 0:58 | Row 3 (no model change outside the gate) | gate |
+| 1:31 | Row 5 (stop self-hosting) | selfhost |
+| 1:42 | The operating-model diagram, hub and spokes | opmodel |
+| 1:58 | The first 90 days table | days |
+| 2:13 | The budget table, total row outlined | budget |
+| 2:26 | Limitations, then back to the top | close |
 
-## Narration (used in the video)
+## Narration (as spoken in the video)
 
-`/` marks a pause; numbers are spelled out the way they are spoken.
+These are my words as recorded, the same as the captions; `/` marks a caption break.
 
 | Step | Narration |
 |---|---|
-| intro | This is a board briefing on a hotel group's AI programme. / The group is simulated, and the data's made up. / Every number is checked against its source. |
-| decision | The decision: / one year, a team growing from three to six, / three staff assistants taken from simulated cases to real ones, / and one platform for every model call. |
-| tools | It rests on three measured results. / First, on eighty held-out cases: forty-one right with the old tool, / seventy-one with better tools and no AI, / seventy-eight with AI. / Most of the gain came from the tools. |
-| gate | Second, our gate rejected a model at about an eighth of the cost. / Accuracy was level, / but it scored eighty-seven of ninety on injection, and eighty-three of eighty-four on safety, / against hundred percent marks. / Today's model misses them too, / so we add guardrails, not a lower mark. |
-| selfhost | Third, self-hosting drafted seventeen of twenty, against a ninety percent rule. / So we stop it. |
-| opmodel | The operating model is hub and spoke. / A platform team owns the gateway, the evaluation harness and the model gate. / Engineers embedded in loyalty and guest services own the use cases. |
-| days | The first ninety days: / stop what the evidence rules out, / put the controls in and measure a baseline, / then one real pilot, and an honest scorecard. |
-| budget | Year one is a projection: about a million dollars at two properties, / and the models are ninety-eight dollars of it. / The team is the budget. |
-| close | Every result here came from synthetic cases I wrote, / so the first real number comes from the pilot. / The documents and checks are on GitHub. |
+| intro | This is a board briefing on a hotel group's AI programme. / The hotel group is simulated and the data is made up. / Every number you will hear is checked against its source. |
+| decision | Here's the decision I am asking for. / One year, a team that grows from three people to six. / Three staff assistants moved from simulated cases to real ones. / On one platform for every model call. |
+| tools | The decision rests on three measured results. / First, I ran 80 held-out cases. / The old tool got 41 right. / Better tools with no AI got 71. / Better tools with AI got 78. / So most of the gain came from the tools. |
+| gate | Second, my model gate rejected a model that cost about one-eighth as much. / Its accuracy was level, but on prompt injection, it scored 87 out of 90. / And on safety, 83 out of 84, the mark for both is 100%. / The current model misses those marks too, / so I add guardrails. / I don't lower the mark. {C51} {C54} |
+| selfhost | Third, self-hosting drafted 17 out of 20. / The rule is 90%, so I stop it. {C35} |
+| opmodel | The operating model is hub and spoke. / A platform team owns the gateway, the evaluation harness, and the model gate. / Engineers sit inside loyalty and guest services, and they own the use cases. |
+| days | The first 90 days: stop what evidence rules out, / put the controls in, and measure a baseline, / then run one real pilot with an honest scorecard. |
+| budget | Year one is a projection. / It's about a million dollars across two properties. / The models are $98 of that. / The team is the budget. {M} |
+| close | Every result here came from synthetic cases I wrote, / so the first real number will come from the pilot. / The documents and the checks are on GitHub. / Thank you. |
 
 ## Where each spoken number comes from
 

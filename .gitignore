@@ -12,3 +12,7 @@ node_modules/
 brand-content/
 # the briefing video's master, captions and poster (published on the site, not here)
 docs/video/
+# owner's voice sample, local backups and the voice-conversion tool (never committed)
+voice/
+backup/
+tools/voice-convert/
