@@ -1,2 +1,2 @@
 # The AI Strategy Explorer app (streamlit_app.py). The tools in tools/ use the standard library only.
-streamlit~=1.68.0
+streamlit~=1.69.0
